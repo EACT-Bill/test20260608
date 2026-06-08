@@ -30,11 +30,11 @@ ITUTextBox *Slf_Description_TextBox8;
 ITUContainer *IncArrow_icon_container = NULL;
 ITUContainer *DecArrow_icon_container = NULL;
 
-ITUText      *Slf_SymbolText1;
+ITUText *Slf_SymbolText1;
 
 ITUContainer *Slf_icon128px_Container;
 
-ITUText      *Slf_Description_Texts[MAX_LINES];
+ITUText *Slf_Description_Texts[MAX_LINES];
 
 MenuItem *menu        = NULL;
 MenuItem *return_menu = NULL;
@@ -49,10 +49,10 @@ static Slf_EventType_t     scan_evt_buffer = SLF_EVT_SCAN_NONE;
 static AccessoryScanResult scan_result     = {0};
 static AccessoryModule     bond_accessory  = {0};
 
-void set_slf_no_touch_timeout(uint8_t time_sec){
+void set_slf_no_touch_timeout(uint8_t time_sec) {
     slf_no_touch_timeout = time_sec;
 
-    if (time_sec == 0) { // 收到SG20丟di_mod=0x11 倒數強制顯示0 
+    if (time_sec == 0) {  // 收到SG20丟di_mod=0x11 倒數強制顯示0
         if (menu != NULL) {
             // 正處於 Auto Lock自動上鎖倒數畫面
             if (strcmp(menu->title, "Auto Lock") == 0 && menu->number_value == 0xBF0) {
@@ -62,15 +62,14 @@ void set_slf_no_touch_timeout(uint8_t time_sec){
     }
 }
 
-void countDown_slf_no_touch_timeout(){
-
+void countDown_slf_no_touch_timeout() {
     // 正處於 Auto Lock自動上鎖倒數畫面
     if (menu != NULL) {
         if (strcmp(menu->title, "Auto Lock") == 0 && menu->number_value == 0xBF0) {
-           if (slf_no_touch_timeout > 0) {
-               slf_no_touch_timeout--;
-           }
-           RefreshCardsByMenuItem(menu);
+            if (slf_no_touch_timeout > 0) {
+                slf_no_touch_timeout--;
+            }
+            RefreshCardsByMenuItem(menu);
         }
     }
 }
@@ -92,30 +91,30 @@ uint8_t time_minute_chk = 0;
 #define TPMS_UPPER_LIMIT_BAR_MAX 931
 #define TPMS_LOWER_LIMIT_BAR_MIN 0
 
-void set_return_delay_cnt(uint16_t cnt){
+void set_return_delay_cnt(uint16_t cnt) {
     return_delay_cnt = cnt;
 }
 
-uint16_t get_return_delay_cnt(){
+uint16_t get_return_delay_cnt() {
     return return_delay_cnt;
 }
 
-uint8_t *get_slf_brightness(){
+uint8_t *get_slf_brightness() {
     return &brightness;
 }
 
-Slf_Event_Handler_t *get_slf_event_handler(){
+Slf_Event_Handler_t *get_slf_event_handler() {
     return &slf_event_handler;
 }
 
-void register_Slf_Event_handler(Slf_Event_Handler_t handler){
+void register_Slf_Event_handler(Slf_Event_Handler_t handler) {
     slf_event_handler = handler;
 }
 
-#define SIGNAL_LEVEL_1 0 // Weak
-#define SIGNAL_LEVEL_2 1 // Fair
-#define SIGNAL_LEVEL_3 2 // Good
-#define SIGNAL_LEVEL_4 3 // Strong
+#define SIGNAL_LEVEL_1 0  // Weak
+#define SIGNAL_LEVEL_2 1  // Fair
+#define SIGNAL_LEVEL_3 2  // Good
+#define SIGNAL_LEVEL_4 3  // Strong
 
 static const uint8_t icon36px_signal[] = {
     [SIGNAL_LEVEL_1] = 32,
@@ -126,36 +125,35 @@ static const uint8_t icon36px_signal[] = {
 
 #define SCAN_DEVICE_NUM 7
 
-const char* Scan_List_Demo[SCAN_DEVICE_NUM] = {
+const char *Scan_List_Demo[SCAN_DEVICE_NUM] = {
     [0] = "RideControl Ergo 5(D1:00:FF:CA:BA:FF)",
     [1] = "RideControl Ergo 5(D2:B2:BF:6C:11:CB)",
     [2] = "RideControl Ergo 5(D3:A2:CC:3F:10:AF)",
     [3] = "RideControl Ergo 5(D4:B3:3F:07:6A:EF)",
     [4] = "RideControl Ergo 5(D5:E1:5E:79:6A:FF)",
     [5] = "RideControl Ergo 5(D6:2B:E8:89:2A:FF)",
-    [6] = "RideControl Ergo 5(D7:A3:8A:6A:C4:FF)"
-};
+    [6] = "RideControl Ergo 5(D7:A3:8A:6A:C4:FF)"};
 
 #define ACCESSORY_TYPE_NUM 2
 
 #define TIRE_CHECKER 0
-#define REMOTE_AIR   1
+#define REMOTE_AIR 1
 
-const char* Acc_type_List[ACCESSORY_TYPE_NUM] = {
+const char *Acc_type_List[ACCESSORY_TYPE_NUM] = {
     [TIRE_CHECKER] = "Aegis",
     [REMOTE_AIR]   = "RideControl",
 };
 
 #define AEGIS_MODEL_NUM 1
 
-const char* aegis_model_List[AEGIS_MODEL_NUM] = {
+const char *aegis_model_List[AEGIS_MODEL_NUM] = {
     [0] = "Aegis Tire Checker",
     // [1] = "Aegis Tire Checker 2.0",
 };
 
 #define RIDECONTROL_MODEL_NUM 1
 
-const char* ridecontrol_model_List[RIDECONTROL_MODEL_NUM] = {
+const char *ridecontrol_model_List[RIDECONTROL_MODEL_NUM] = {
     [0] = "RideControl Ergo 5",
     // [1] = "RideControl Ergo 6",
 };
@@ -163,7 +161,7 @@ const char* ridecontrol_model_List[RIDECONTROL_MODEL_NUM] = {
 static uint8_t options_select_index = 0;
 
 #define MONTH_NUM 12
-const char* Month[MONTH_NUM] = {
+const char *Month[MONTH_NUM] = {
     [0]  = "JAN",
     [1]  = "FEB",
     [2]  = "MAR",
@@ -175,11 +173,9 @@ const char* Month[MONTH_NUM] = {
     [8]  = "SEP",
     [9]  = "OCT",
     [10] = "NOV",
-    [11] = "DEC"
-};
+    [11] = "DEC"};
 
-const char* getMonth_str(int month) {
-
+const char *getMonth_str(int month) {
     if (month < 1 || month > 12) {
         return "Invalid month";
     }
@@ -190,7 +186,6 @@ const char* getMonth_str(int month) {
 
 // 檢查是否是閏年
 uint8_t isLeapYear(uint32_t year) {
-
     if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
         return true;
     }
@@ -199,9 +194,8 @@ uint8_t isLeapYear(uint32_t year) {
 
 // 獲取月份天數
 uint8_t getDaysInMonth(uint32_t year, uint8_t month) {
-
     if (month < 1 || month > 12) {
-        return -1; // 無效月份
+        return -1;  // 無效月份
     }
 
     int daysInMonth[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
@@ -214,29 +208,31 @@ uint8_t getDaysInMonth(uint32_t year, uint8_t month) {
     return daysInMonth[month - 1];
 }
 
-uint8_t get_tpms_unit(){
-    uint8_t tpms_unit = 0;   // 0 預設，走系統Default  1 公制 (kg, km, °C, bar, etc.)  2 英制 (lbs, mile, °F, psi, etc.)
-    SLF_EVENT_HANDLER(SLF_EVT_GET_TPMS_UNIT, (void*)&tpms_unit);
-    
+uint8_t get_tpms_unit() {
+    uint8_t tpms_unit = 0;  // 0 預設，走系統Default  1 公制 (kg, km, °C, bar, etc.)  2 英制 (lbs, mile, °F, psi, etc.)
+    SLF_EVENT_HANDLER(SLF_EVT_GET_TPMS_UNIT, (void *)&tpms_unit);
+
     if (tpms_unit == 0) {   // 使用全域單位
         return sys_unit;
-    } else {                // 使用獨立單位
-        if      (tpms_unit == 1) return  0; // 0:公制
-        else if (tpms_unit == 2) return  1; // 1:英制
+    }
+    else {                  // 使用獨立單位
+        if (tpms_unit == 1)
+            return 0;       // 0:公制
+        else if (tpms_unit == 2)
+            return 1;       // 1:英制
     }
 }
 
-void Restore_Default(){
-
+void Restore_Default() {
     Default_DataScreens();
 
-    dayMode_value   = 8;
-    nightMode_value = 2;
-    fixMode_value   = 6;
+    dayMode_value      = 8;
+    nightMode_value    = 2;
+    fixMode_value      = 6;
     sys_backlight_auto = 1;
 
-    sys_lang = LANG_EN; 
-    sys_unit = 0;       // 0:Metric
+    sys_lang   = LANG_EN;
+    sys_unit   = 0;  // 0:Metric
     focus_page = 0;
 }
 
@@ -244,23 +240,22 @@ static int round_div(int a, int b) {
     // 進行四捨五入
     if (a % b >= b / 2) {
         return a / b + 1;
-    } else {
+    }
+    else {
         return a / b;
     }
 }
 
-void Hide_DescriptionBlock(){
-
+void Hide_DescriptionBlock() {
     // ==================  文字敘述區塊 =============================================
     ituWidgetSetPosition(Slf_Description_TextBox8, 240, 320);
     // ==================  文字敘述區塊 =============================================
 }
 
-void Slf_showMultiLinesText(ITUText** Description_Texts,char* string, uint16_t frame_width, uint8_t font_size, uint8_t pos_x, uint8_t pos_y, uint8_t letterSpacing) {
-
+void Slf_showMultiLinesText(ITUText **Description_Texts, char *string, uint16_t frame_width, uint8_t font_size, uint8_t pos_x, uint8_t pos_y, uint8_t letterSpacing) {
     MultiTextBuffer_t multi_textbuf;
 
-    splitTextStringToMultiTextBufferByWidth((char*)string, frame_width, font_size, &multi_textbuf, letterSpacing);
+    splitTextStringToMultiTextBufferByWidth((char *)string, frame_width, font_size, &multi_textbuf, letterSpacing);
 
     Hide_DescriptionBlock();
 
@@ -278,7 +273,7 @@ void Slf_showMultiLinesText(ITUText** Description_Texts,char* string, uint16_t f
     }
 }
 
-void Slf_hideMultiLinesText(){
+void Slf_hideMultiLinesText() {
     // 先把MAX_LINES個 Text 移動到畫面外
     for (int i = 0; i < MAX_LINES; i++) {
         if (Slf_Description_Texts[i]) {
@@ -287,8 +282,7 @@ void Slf_hideMultiLinesText(){
     }
 }
 
-void Slf_MultiLinesText_offsetPosition(int16_t x_offset, int16_t y_offset){
-
+void Slf_MultiLinesText_offsetPosition(int16_t x_offset, int16_t y_offset) {
     for (int i = 0; i < MAX_LINES; i++) {
         if (Slf_Description_Texts[i]) {
             ituWidgetSetPosition(Slf_Description_Texts[i], Slf_Description_Texts[i]->widget.rect.x + x_offset, Slf_Description_Texts[i]->widget.rect.y + y_offset);
@@ -301,8 +295,7 @@ static uint8_t sys_auto_lock_chk            = 0xFF;  // {0: 30s}, {1: 60s}, {2: 
 static uint8_t sys_op_sound_of_lock_chk     = 0xFF;
 static uint8_t sys_motion_alarm_of_lock_chk = 0xFF;
 
-void storeCurrentElockSettingsToBuffer(){
-
+void storeCurrentElockSettingsToBuffer() {
     // E-Lock Settings相關參數暫存
     sys_power_lock_chk           = sys_power_lock;
     sys_auto_lock_chk            = sys_auto_lock;
@@ -310,31 +303,28 @@ void storeCurrentElockSettingsToBuffer(){
     sys_motion_alarm_of_lock_chk = sys_motion_alarm_of_lock;
 }
 
-bool isElockSettingsModified(){
-
+bool isElockSettingsModified() {
     bool result = false;
 
     //  回傳E-Lock Settings相關參數是否被修改
-    if(sys_power_lock_chk           != sys_power_lock          ) result = true;
-    if(sys_auto_lock_chk            != sys_auto_lock           ) result = true;
-    if(sys_op_sound_of_lock_chk     != sys_op_sound_of_lock    ) result = true;
-    if(sys_motion_alarm_of_lock_chk != sys_motion_alarm_of_lock) result = true;
+    if (sys_power_lock_chk != sys_power_lock) result = true;
+    if (sys_auto_lock_chk != sys_auto_lock) result = true;
+    if (sys_op_sound_of_lock_chk != sys_op_sound_of_lock) result = true;
+    if (sys_motion_alarm_of_lock_chk != sys_motion_alarm_of_lock) result = true;
 
     return result;
 }
 
-void slf_send_eLock_setting_protobuf_to_sg20(){
-
+void slf_send_eLock_setting_protobuf_to_sg20() {
     printf("========= Send E-Lock Setting Protobuf to SG20 here ==============\n");
 
     if (isElockSettingsModified()) {
         SLF_EVENT_HANDLER(SLF_EVT_SEND_ELOCK_RELATED_SETTINGS_TO_SG, NULL);
-        return_delay_cnt = 41;   // 41 = 0.7s
+        return_delay_cnt = 41;  // 41 = 0.7s
     }
 }
 
-void Slf_Layer_init(){
-
+void Slf_Layer_init() {
     if (!Slf_Layer12) {
         Slf_Layer12 = ituSceneFindWidget(&theScene, "Slf_Layer12");
         assert(Slf_Layer12);
@@ -359,18 +349,18 @@ void Slf_Layer_init(){
         com_widgets_init();
 
         // =======================  Increase Arrow 上箭頭 ============================================
-        ituContainerClone((ITUWidget*)com_icon28px_Container, (ITUWidget**)&IncArrow_icon_container);
+        ituContainerClone((ITUWidget *)com_icon28px_Container, (ITUWidget **)&IncArrow_icon_container);
         ituWidgetAdd(Slf_Background1, IncArrow_icon_container);
 
-        ituWidgetSetPosition(IncArrow_icon_container, 240, 320);  //先移到畫面外
+        ituWidgetSetPosition(IncArrow_icon_container, 240, 320);  // 先移到畫面外
         extract_InternalIcon_toContainer_fromSprite_byIndex(IncArrow_icon_container, icon28px, 31);
         // =======================  Increase Arrow 上箭頭 ============================================
 
         // =======================  Decrease  Arrow 下箭頭 ============================================
-        ituContainerClone((ITUWidget*)com_icon28px_Container, (ITUWidget**)&DecArrow_icon_container);
+        ituContainerClone((ITUWidget *)com_icon28px_Container, (ITUWidget **)&DecArrow_icon_container);
         ituWidgetAdd(Slf_Background1, DecArrow_icon_container);
 
-        ituWidgetSetPosition(DecArrow_icon_container, 240, 320);  //先移到畫面外
+        ituWidgetSetPosition(DecArrow_icon_container, 240, 320);  // 先移到畫面外
         extract_InternalIcon_toContainer_fromSprite_byIndex(DecArrow_icon_container, icon28px, 30);
         // =======================  Decrease  Arrow 下箭頭 ============================================
     }
@@ -381,11 +371,11 @@ void Slf_Layer_init(){
             if (!Slf_Description_Texts[i]) {
                 uint8_t name[50];
                 sprintf(name, "Slf_Description_Texts_%d", i);
-                ituTextClone((ITUWidget*)Slf_Title_Text1, (ITUWidget**)&Slf_Description_Texts[i]);
+                ituTextClone((ITUWidget *)Slf_Title_Text1, (ITUWidget **)&Slf_Description_Texts[i]);
                 ituWidgetSetName(Slf_Description_Texts[i], name);
                 ituWidgetAdd(Slf_Background1, Slf_Description_Texts[i]);
                 ituWidgetSetPosition(Slf_Description_Texts[i], 240, 320);
-                ituTextSetFontSize(Slf_Description_Texts[i],18);
+                ituTextSetFontSize(Slf_Description_Texts[i], 18);
                 Slf_Description_Texts[i]->layout = ITU_LAYOUT_TOP_LEFT;
             }
         }
@@ -393,16 +383,16 @@ void Slf_Layer_init(){
 
     if (Slf_Title_Text1) {
         //==================== 複製一個  Slf_Title_Text1 -> Slf_SubTitle_Text1 ==========================
-        ituTextClone((ITUWidget*)Slf_Title_Text1, (ITUWidget**)&Slf_SubTitle_Text1);
+        ituTextClone((ITUWidget *)Slf_Title_Text1, (ITUWidget **)&Slf_SubTitle_Text1);
         ituWidgetSetName(Slf_SubTitle_Text1, "Slf_SubTitle_Text1");
         ituWidgetAdd(Slf_Background1, Slf_SubTitle_Text1);
-        ituWidgetSetPosition(Slf_SubTitle_Text1, 240, 320);  //先移到畫面外
+        ituWidgetSetPosition(Slf_SubTitle_Text1, 240, 320);  // 先移到畫面外
 
         //==================== 複製一個  Slf_Title_Text1 -> Slf_SubTitle_Text2 ==========================
-        ituTextClone((ITUWidget*)Slf_Title_Text1, (ITUWidget**)&Slf_SubTitle_Text2);
+        ituTextClone((ITUWidget *)Slf_Title_Text1, (ITUWidget **)&Slf_SubTitle_Text2);
         ituWidgetSetName(Slf_SubTitle_Text2, "Slf_SubTitle_Text2");
         ituWidgetAdd(Slf_Background1, Slf_SubTitle_Text2);
-        ituWidgetSetPosition(Slf_SubTitle_Text2, 240, 320);  //先移到畫面外
+        ituWidgetSetPosition(Slf_SubTitle_Text2, 240, 320);  // 先移到畫面外
     }
 
     if (!Slf_Card_Template_Container) {
@@ -410,8 +400,8 @@ void Slf_Layer_init(){
         assert(Slf_Card_Template_Container);
 
         ITUContainer *icon_container = NULL;
-        
-        ituContainerClone((ITUWidget*)com_icon28px_Container, (ITUWidget**)&icon_container);
+
+        ituContainerClone((ITUWidget *)com_icon28px_Container, (ITUWidget **)&icon_container);
         ituWidgetAdd(Slf_Card_Template_Container, icon_container);
     }
 
@@ -451,63 +441,59 @@ void Slf_Layer_init(){
         Slf_Description_TextBox8 = ituSceneFindWidget(&theScene, "Slf_Description_TextBox8");
         assert(Slf_Description_TextBox8);
 
-        Slf_Description_TextBox8->text.bgColor.alpha = 0; // 描述區塊背景透明
+        Slf_Description_TextBox8->text.bgColor.alpha = 0;  // 描述區塊背景透明
     }
 }
 
-void displayDefault_DescriptionBlock(){
-
+void displayDefault_DescriptionBlock() {
     // ==================  文字敘述區塊 =============================================
     ituWidgetSetPosition(Slf_Description_TextBox8, 7, 54);
     Slf_Description_TextBox8->text.widget.rect.width  = 226;
     Slf_Description_TextBox8->text.widget.rect.height = 140;
 
     ituTextBoxSetString(Slf_Description_TextBox8, "{Description}");
-    Slf_Description_TextBox8->text.widget.color = (ITUColor){ 0xFF, 255, 255, 255 };
+    Slf_Description_TextBox8->text.widget.color  = (ITUColor){0xFF, 255, 255, 255};
     Slf_Description_TextBox8->text.letterSpacing = 1;
-    Slf_Description_TextBox8->lineHeight = 20;
+    Slf_Description_TextBox8->lineHeight         = 20;
     // ==================  文字敘述區塊 =============================================
 }
 
-void DescriptionBlock_SetString(char* string){
-
+void DescriptionBlock_SetString(char *string) {
     Slf_showMultiLinesText(Slf_Description_Texts, string, 226, 16, 7, 54, 1);
 
-    //ituTextBoxSetString(Slf_Description_TextBox8, string);
-    //Slf_Description_TextBox8->text.letterSpacing = 1;
-    //Slf_Description_TextBox8->text.widget.color = (ITUColor){ 0xFF, 255, 255, 255 };
+    // ituTextBoxSetString(Slf_Description_TextBox8, string);
+    // Slf_Description_TextBox8->text.letterSpacing = 1;
+    // Slf_Description_TextBox8->text.widget.color = (ITUColor){ 0xFF, 255, 255, 255 };
 }
 
-void displayDefault_IncDecArrowIcon(){
-
+void displayDefault_IncDecArrowIcon() {
     ituWidgetSetPosition(IncArrow_icon_container, 106, 124);  // 顯示上箭頭
     ituWidgetSetPosition(DecArrow_icon_container, 106, 222);  // 顯示下箭頭
     IncArrow_icon_container->widget.alpha = 255;
     DecArrow_icon_container->widget.alpha = 255;
 }
 
-uint32_t  options_num  = 0;
-uint32_t  focus_idx    = 0;
+uint32_t options_num = 0;
+uint32_t focus_idx   = 0;
 
 // ---------------------------------------------------------------------------------------------
-void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuItem *menu){
-
+void Set_OptionValueByMenuItem(char *value_text, uint16_t size_of_value, MenuItem *menu) {
     if (strcmp(menu->title, "ANT+ Broadcast") == 0) {
         if (strcmp(menu->parent->title, "System") == 0) {
-
             // ===================== get ant_broadcast =============================
             uint8_t ant_broadcast = 0;
-            SLF_EVENT_HANDLER(SLF_EVT_GET_ANT_BROADCAST, (void*)&ant_broadcast);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_ANT_BROADCAST, (void *)&ant_broadcast);
             // ===================== get ant_broadcast =============================
 
             if (ant_broadcast) {
                 // ===================== get ant_lev_id =======================
                 uint32_t ant_lev_id = 0;
-                SLF_EVENT_HANDLER(SLF_EVT_GET_ANT_LEV_ID, (void*)&ant_lev_id);
+                SLF_EVENT_HANDLER(SLF_EVT_GET_ANT_LEV_ID, (void *)&ant_lev_id);
                 // ===================== get ant_lev_id =======================
                 sprintf(value_text, "ID: %05d", ant_lev_id);
-            } else {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Off", sys_lang));
+            }
+            else {
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Off", sys_lang));
             }
 
             return;
@@ -534,9 +520,10 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             }
 
             if (sys_auto_lock >= 0 && sys_auto_lock <= 2) {
-                sprintf(value_text, "%d %s, %d %s %s",no_touch_timeout, (char*)get_str_by_lang("Seconds", sys_lang), reminder_timeout, (char*)get_str_by_lang("Seconds", sys_lang), (char*)get_str_by_lang("Reminder", sys_lang));
-            } else if (sys_auto_lock == 3) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Off", sys_lang));
+                sprintf(value_text, "%d %s, %d %s %s", no_touch_timeout, (char *)get_str_by_lang("Seconds", sys_lang), reminder_timeout, (char *)get_str_by_lang("Seconds", sys_lang), (char *)get_str_by_lang("Reminder", sys_lang));
+            }
+            else if (sys_auto_lock == 3) {
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Off", sys_lang));
             }
 
             return;
@@ -545,17 +532,16 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
 
     // ================================ Settings/Data Screen/Screen N ==================================================================
     if (strcmp(menu->title, "Screen ") == 0) {
-
         if (strcmp(menu->parent->title, "Screen layout") == 0) {
             uint8_t index = (menu->title_id - 1);
-            char field_str[100];
+            char    field_str[100];
 
-            gen_field_string(data_screens[index].field_num, sys_lang, field_str, sizeof(field_str)); // 1 field, 2 field ...
+            gen_field_string(data_screens[index].field_num, sys_lang, field_str, sizeof(field_str));  // 1 field, 2 field ...
 
             char datafield_str[200] = "";
 
             for (int j = 0; j < data_screens[index].field_num; j++) {
-                sprintf(datafield_str, "%s%s ", datafield_str, get_str_by_lang((char*)data_screens[index].field_data[j], sys_lang));
+                sprintf(datafield_str, "%s%s ", datafield_str, get_str_by_lang((char *)data_screens[index].field_data[j], sys_lang));
 
                 if (j != (data_screens[index].field_num - 1)) sprintf(datafield_str, "%s| ", datafield_str);
             }
@@ -569,7 +555,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
         if (strcmp(menu->parent->title, "Edit screen") == 0) {
             uint8_t index = menu->parent->title_id - 1;
 
-            gen_field_string(data_screens[index].field_num, sys_lang, value_text, size_of_value); // 1 field, 2 field ...
+            gen_field_string(data_screens[index].field_num, sys_lang, value_text, size_of_value);  // 1 field, 2 field ...
         }
     }
     // ============================= Settings/Data Screen/Edit screen/Style =======================================================
@@ -577,16 +563,16 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
     // ============================= Settings/Data Screen/Edit screen/Field N ===========================================
     if (strcmp(menu->title, "Field ") == 0) {
         if (strcmp(menu->parent->title, "Edit screen") == 0) {
-            uint8_t index = menu->parent->title_id - 1;
+            uint8_t index       = menu->parent->title_id - 1;
             uint8_t field_index = menu->title_id - 1;
 
-            sprintf(value_text, "%s", get_str_by_lang((char*)data_screens[index].field_data[field_index], sys_lang));
+            sprintf(value_text, "%s", get_str_by_lang((char *)data_screens[index].field_data[field_index], sys_lang));
         }
     }
     // ============================= Settings/Data Screen/Edit screen/Field N ===========================================
 
     // ================ Settings/System/Language ===================
-    if (strcmp(menu->title, "Language") == 0){
+    if (strcmp(menu->title, "Language") == 0) {
         if (strcmp(menu->parent->title, "System") == 0) {
             sprintf(value_text, "%s", get_language_string(sys_lang));
         }
@@ -615,7 +601,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             sprintf(value_text, "%d", nightMode_value);
         }
     }
-    // ================ Screen backlight/Night Brightness ================= 
+    // ================ Screen backlight/Night Brightness =================
 
     // ============ Screen backlight/Fixed backlight ==============
     if (strcmp(menu->title, "Fixed backlight") == 0) {
@@ -628,20 +614,21 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
     // ================ Screen backlight/Brightness Mode =================
     if (strcmp(menu->title, "Brightness Mode") == 0) {
         if (strcmp(menu->parent->title, "Brightness") == 0) {
-
             uint8_t brightnessMode = 0;
-            SLF_EVENT_HANDLER(SLF_EVT_GET_BRIGHTNESS_MODE, (void*)&brightnessMode);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_BRIGHTNESS_MODE, (void *)&brightnessMode);
 
-            if (brightnessMode == 1) {           // Auto = 1
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Auto", sys_lang));
-            } else if (brightnessMode == 2) {    // Day  = 2
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Day mode", sys_lang));
-            } else if (brightnessMode == 3) {    // Night = 3
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Night mode", sys_lang));
+            if (brightnessMode == 1) {       // Auto = 1
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Auto", sys_lang));
+            }
+            else if (brightnessMode == 2) {  // Day  = 2
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Day mode", sys_lang));
+            }
+            else if (brightnessMode == 3) {  // Night = 3
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Night mode", sys_lang));
             }
         }
     }
-    // ================ Screen backlight/Brightness Mode ================= 
+    // ================ Screen backlight/Brightness Mode =================
 
     // ================ Date & Time/Date =========================================
     if (strcmp(menu->title, "Date") == 0) {
@@ -662,11 +649,10 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
     // ================ Settings/Trip/Current trip dist ============================
     if (strcmp(menu->title, "Trip distance") == 0) {
         if (strcmp(menu->parent->title, "Trip data") == 0) {
-
             uint16_t dist = 0;
 
             // 發 callback 去問 trip distance
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_CURRENT_TRIP_DIST, (void*)&dist);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_CURRENT_TRIP_DIST, (void *)&dist);
 
             uint16_t integer_part = dist / 10;
             uint16_t demical_part = dist % 10;
@@ -681,20 +667,20 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint16_t psi_max = 1300;  // 0.1 psi
 
             // 發 callback 去問 psi_max
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_UPPER_LIMIT, (void*)&psi_max);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_UPPER_LIMIT, (void *)&psi_max);
 
-            uint8_t config_unit = get_tpms_unit(); // 0:公制 1:英制
+            uint8_t config_unit = get_tpms_unit();                         // 0:公制 1:英制
 
             uint16_t bar_max = round_div((psi_max * 10000 * 10), 145038);  // 0.1 psi -> 0.01 bar
-           
+
             if (config_unit == 1) {
-                sprintf(value_text, "%d psi", psi_max / 10); // 0.1 psi -> psi
-            } else if (config_unit == 0) {
+                sprintf(value_text, "%d psi", psi_max / 10);               // 0.1 psi -> psi
+            }
+            else if (config_unit == 0) {
                 uint16_t Bar_integer_part = bar_max / 100;
                 uint16_t Bar_decimal_part = (bar_max % 100);
                 sprintf(value_text, "%d.%02d bar", Bar_integer_part, Bar_decimal_part);
             }
-
         }
     }
 
@@ -703,20 +689,20 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint16_t psi_min = 150;  // 0.1 psi
 
             // 發 callback 去問 psi_min
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_LOWER_LIMIT, (void*)&psi_min);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_LOWER_LIMIT, (void *)&psi_min);
 
-            uint8_t config_unit = get_tpms_unit(); // 0:公制 1:英制
+            uint8_t config_unit = get_tpms_unit();                         // 0:公制 1:英制
 
             uint16_t bar_min = round_div((psi_min * 10000 * 10), 145038);  // 0.1 psi -> 0.01 bar
 
             if (config_unit == 1) {
-                sprintf(value_text, "%d psi", psi_min / 10); // 0.1 psi -> psi
-            } else if (config_unit == 0) {
+                sprintf(value_text, "%d psi", psi_min / 10);               // 0.1 psi -> psi
+            }
+            else if (config_unit == 0) {
                 uint16_t Bar_integer_part = bar_min / 100;
                 uint16_t Bar_decimal_part = (bar_min % 100);
                 sprintf(value_text, "%d.%02d bar", Bar_integer_part, Bar_decimal_part);
             }
-
         }
     }
 
@@ -725,20 +711,20 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint16_t psi_max = 1300;  // 0.1 psi
 
             // 發 callback 去問 psi_max
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_UPPER_LIMIT, (void*)&psi_max);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_UPPER_LIMIT, (void *)&psi_max);
 
-            uint8_t config_unit = get_tpms_unit(); // 0:公制 1:英制
+            uint8_t config_unit = get_tpms_unit();                         // 0:公制 1:英制
 
             uint16_t bar_max = round_div((psi_max * 10000 * 10), 145038);  // 0.1 psi -> 0.01 bar
-           
+
             if (config_unit == 1) {
-                sprintf(value_text, "%d psi", psi_max / 10); // 0.1 psi -> psi
-            } else if (config_unit == 0) {
+                sprintf(value_text, "%d psi", psi_max / 10);               // 0.1 psi -> psi
+            }
+            else if (config_unit == 0) {
                 uint16_t Bar_integer_part = bar_max / 100;
                 uint16_t Bar_decimal_part = (bar_max % 100);
                 sprintf(value_text, "%d.%02d bar", Bar_integer_part, Bar_decimal_part);
             }
-
         }
     }
 
@@ -747,36 +733,36 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint16_t psi_min = 150;  // 0.1 psi
 
             // 發 callback 去問 psi_min
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_LOWER_LIMIT, (void*)&psi_min);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_LOWER_LIMIT, (void *)&psi_min);
 
-            uint8_t config_unit = get_tpms_unit(); // 0:公制 1:英制
+            uint8_t config_unit = get_tpms_unit();                         // 0:公制 1:英制
 
             uint16_t bar_min = round_div((psi_min * 10000 * 10), 145038);  // 0.1 psi -> 0.01 bar
 
             if (config_unit == 1) {
-                sprintf(value_text, "%d psi", psi_min / 10); // 0.1 psi -> psi
-            } else if (config_unit == 0) {
+                sprintf(value_text, "%d psi", psi_min / 10);               // 0.1 psi -> psi
+            }
+            else if (config_unit == 0) {
                 uint16_t Bar_integer_part = bar_min / 100;
                 uint16_t Bar_decimal_part = (bar_min % 100);
                 sprintf(value_text, "%d.%02d bar", Bar_integer_part, Bar_decimal_part);
             }
-
         }
     }
 
     if (strcmp(menu->title, "Frame number") == 0) {
         if (strcmp(menu->parent->title, "Bike details") == 0) {
-
             uint8_t fn[18] = "Unknown";
 
             // 發 callback 去問 Frame Number
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_FRAME_NUMBER, (void*)fn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_FRAME_NUMBER, (void *)fn);
 
             // ===== 去除 字串尾端的空格 符號 ====
             for (int i = 17; i > 0; i--) {
                 if (fn[i] > 0x20) {
                     break;
-                } else if (fn[i] == 0x20) {
+                }
+                else if (fn[i] == 0x20) {
                     fn[i] = '\0';
                 }
             }
@@ -787,15 +773,15 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
 
     if (strcmp(menu->title, "ODO") == 0) {
         if (strcmp(menu->parent->title, "Bike details") == 0) {
-
             uint32_t dist_km = 0;
 
             // 發 callback 去問 ODO
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ODO_KM, (void*)&dist_km);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ODO_KM, (void *)&dist_km);
 
-            if (sys_unit == 0) {        // 公制 顯示公里 km
+            if (sys_unit == 0) {       // 公制 顯示公里 km
                 sprintf(value_text, "%d km", dist_km);
-            } else if (sys_unit == 1) { //英制  顯示英里 mi
+            }
+            else if (sys_unit == 1) {  // 英制  顯示英里 mi
                 uint32_t dist_mi;
 
                 dist_mi = (dist_km * 6214) / 10000;
@@ -806,13 +792,12 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
 
     if (strcmp(menu->title, "Battery level") == 0) {
         if (strcmp(menu->parent->title, "Bike details") == 0) {
-
             uint16_t batteryLevel = 0;
 
             // 發 callback 去問 Battery Level
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_BATTERY_LEVEL, (void*)&batteryLevel);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_BATTERY_LEVEL, (void *)&batteryLevel);
 
-            sprintf(value_text, "%d%s", batteryLevel,"%");
+            sprintf(value_text, "%d%s", batteryLevel, "%");
         }
     }
 
@@ -820,9 +805,11 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
         if (strcmp(menu->parent->title, "Bike details") == 0) {
             uint16_t main_batteryLevel = 0;
             // 發 callback 去問 Main battery Level
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_MAIN_BATTERY_LEVEL, (void*)&main_batteryLevel);
-            if   (main_batteryLevel <= 100) sprintf(value_text, "%d%s", main_batteryLevel,"%");
-            else                            sprintf(value_text, "--%s","%");
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_MAIN_BATTERY_LEVEL, (void *)&main_batteryLevel);
+            if (main_batteryLevel <= 100)
+                sprintf(value_text, "%d%s", main_batteryLevel, "%");
+            else
+                sprintf(value_text, "--%s", "%");
         }
     }
 
@@ -830,9 +817,11 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
         if (strcmp(menu->parent->title, "Bike details") == 0) {
             uint16_t sub_batteryLevel = 0;
             // 發 callback 去問 Sub battery Level
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SUB_BATTERY_LEVEL, (void*)&sub_batteryLevel);
-            if   (sub_batteryLevel <= 100) sprintf(value_text, "%d%s", sub_batteryLevel,"%");
-            else                           sprintf(value_text, "--%s","%");
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SUB_BATTERY_LEVEL, (void *)&sub_batteryLevel);
+            if (sub_batteryLevel <= 100)
+                sprintf(value_text, "%d%s", sub_batteryLevel, "%");
+            else
+                sprintf(value_text, "--%s", "%");
         }
     }
 
@@ -843,7 +832,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 SG Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -854,7 +843,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[11] = "Unknown";
 
             // 發 callback 去問 SG Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -865,7 +854,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[11] = "Unknown";
 
             // 發 callback 去問 SG Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -876,7 +865,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 SG Product Serial Number
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -887,7 +876,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t mac_addresss[20] = "Unknown";
 
             // 發 callback 去問 SG MAC address
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_MAC_ADDRESS, (void*)mac_addresss);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SG_MAC_ADDRESS, (void *)mac_addresss);
 
             memcpy(value_text, mac_addresss, sizeof(mac_addresss));
         }
@@ -900,7 +889,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 SyncDrive Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SyncDrive_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SyncDrive_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -911,8 +900,8 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 SyncDrive Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SyncDrive_FW_VER, (void*)fw_ver);
-        
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SyncDrive_FW_VER, (void *)fw_ver);
+
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
     }
@@ -922,7 +911,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 SyncDrive Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SyncDrive_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SyncDrive_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -933,7 +922,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 SyncDrive PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SyncDrive_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SyncDrive_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -945,7 +934,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 EnergyPak Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_EnergyPak_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_EnergyPak_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -956,7 +945,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 EnergyPak Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_EnergyPak_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_EnergyPak_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -967,7 +956,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 EnergyPak Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_EnergyPak_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_EnergyPak_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -978,7 +967,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 EnergyPak PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_EnergyPak_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_EnergyPak_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -990,7 +979,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 Sub EnergyPak Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SubEnergyPak_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SubEnergyPak_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -1001,7 +990,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 Sub EnergyPak Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SubEnergyPak_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SubEnergyPak_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -1012,7 +1001,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 Sub EnergyPak Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SubEnergyPak_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SubEnergyPak_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -1023,7 +1012,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 EnergyPak PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SubEnergyPak_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SubEnergyPak_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -1035,7 +1024,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 RideControl Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -1046,7 +1035,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 RideControl Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -1057,7 +1046,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 RideControl Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -1068,7 +1057,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 RideControl PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -1080,7 +1069,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 RideControl 1 Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_1_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_1_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -1091,7 +1080,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 RideControl 1 Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_1_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_1_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -1102,7 +1091,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 RideControl 1 Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_1_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_1_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -1113,7 +1102,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 RideControl 1 PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_1_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_1_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -1125,7 +1114,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 RideControl 2 Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_2_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_2_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -1136,7 +1125,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 RideControl 2 Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_2_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_2_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -1147,7 +1136,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 RideControl 2 Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_2_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_2_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -1158,7 +1147,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 RideControl 2 PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_2_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideControl_2_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -1170,7 +1159,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 RideDash Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideDash_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideDash_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -1181,7 +1170,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 RideDash Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideDash_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideDash_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -1192,7 +1181,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 RideDash Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideDash_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideDash_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -1203,7 +1192,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 RideDash PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideDash_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_RideDash_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -1215,7 +1204,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 Radar Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ESHIFTING_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ESHIFTING_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -1226,7 +1215,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 Radar Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ESHIFTING_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ESHIFTING_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -1237,7 +1226,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 Radar Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ESHIFTING_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ESHIFTING_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -1248,12 +1237,11 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 Radar PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ESHIFTING_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_ESHIFTING_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
     }
-
 
     // ==================== Radar ==========================================
     if (strcmp(menu->title, "Model ID") == 0) {
@@ -1261,7 +1249,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 Radar Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_Radar_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_Radar_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -1272,7 +1260,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 Radar Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_Radar_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_Radar_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -1283,7 +1271,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 Radar Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_Radar_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_Radar_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -1294,7 +1282,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 Radar PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_Radar_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_Radar_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -1306,7 +1294,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t model_id[64] = "Unknown";
 
             // 發 callback 去問 Tail Light Model ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_TailLight_MODEL_ID, (void*)model_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_TailLight_MODEL_ID, (void *)model_id);
 
             memcpy(value_text, model_id, sizeof(model_id));
         }
@@ -1317,7 +1305,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t fw_ver[32] = "Unknown";
 
             // 發 callback 去問 Tail Light Firmware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_TailLight_FW_VER, (void*)fw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_TailLight_FW_VER, (void *)fw_ver);
 
             memcpy(value_text, fw_ver, sizeof(fw_ver));
         }
@@ -1328,7 +1316,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t hw_ver[32] = "Unknown";
 
             // 發 callback 去問 Tail Light Hardware Version
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_TailLight_HW_VER, (void*)hw_ver);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_TailLight_HW_VER, (void *)hw_ver);
 
             memcpy(value_text, hw_ver, sizeof(hw_ver));
         }
@@ -1339,7 +1327,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t psn[17] = "Unknown";
 
             // 發 callback 去問 Tail Light PSN
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_TailLight_PSN, (void*)psn);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_TailLight_PSN, (void *)psn);
 
             memcpy(value_text, psn, sizeof(psn));
         }
@@ -1350,16 +1338,19 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t is_giant_front_tpms_connected = 0;
 
             // 發 callback 去問 front tpms 連線狀態  // 0 未配對, 1 未連線, 2 已連線, 3 連線愈時
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_CONNECTED, (void*)&is_giant_front_tpms_connected);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_CONNECTED, (void *)&is_giant_front_tpms_connected);
 
             if (is_giant_front_tpms_connected == 0) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Unpaired", sys_lang));
-            } else if (is_giant_front_tpms_connected == 1) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Disconnected", sys_lang));
-            } else if (is_giant_front_tpms_connected == 2) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Connected", sys_lang));
-            } else if (is_giant_front_tpms_connected == 3) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Disconnected", sys_lang));
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Unpaired", sys_lang));
+            }
+            else if (is_giant_front_tpms_connected == 1) {
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Disconnected", sys_lang));
+            }
+            else if (is_giant_front_tpms_connected == 2) {
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Connected", sys_lang));
+            }
+            else if (is_giant_front_tpms_connected == 3) {
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Disconnected", sys_lang));
             }
         }
     }
@@ -1377,7 +1368,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t mac_id[15] = "Unknown";
 
             // 發 callback 去問 前輪胎壓MAC ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_MAC_ID, (void*)mac_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_MAC_ID, (void *)mac_id);
 
             memcpy(value_text, mac_id, sizeof(mac_id));
         }
@@ -1388,13 +1379,15 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t protocol = 0;
 
             // 發 callback 去問 前輪胎壓 Protocol
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_PROTOCOL, (void*)&protocol);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_PROTOCOL, (void *)&protocol);
 
             if (protocol == 1) {
                 sprintf(value_text, "%s", "Bluetooth");
-            } else if (protocol == 2) {
+            }
+            else if (protocol == 2) {
                 sprintf(value_text, "%s", "ANT+");
-            } else {
+            }
+            else {
                 sprintf(value_text, "%s", "--");
             }
         }
@@ -1405,16 +1398,19 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t is_giant_rear_tpms_connected = 0;
 
             // 發 callback 去問 rear tpms 連線狀態  // 0 未配對, 1 未連線, 2 已連線, 3 連線愈時
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_CONNECTED, (void*)&is_giant_rear_tpms_connected);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_CONNECTED, (void *)&is_giant_rear_tpms_connected);
 
             if (is_giant_rear_tpms_connected == 0) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Unpaired", sys_lang));
-            } else if (is_giant_rear_tpms_connected == 1) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Disconnected", sys_lang));
-            } else if (is_giant_rear_tpms_connected == 2) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Connected", sys_lang));
-            } else if (is_giant_rear_tpms_connected == 3) {
-                sprintf(value_text, "%s", (char*)get_str_by_lang("Disconnected", sys_lang));
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Unpaired", sys_lang));
+            }
+            else if (is_giant_rear_tpms_connected == 1) {
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Disconnected", sys_lang));
+            }
+            else if (is_giant_rear_tpms_connected == 2) {
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Connected", sys_lang));
+            }
+            else if (is_giant_rear_tpms_connected == 3) {
+                sprintf(value_text, "%s", (char *)get_str_by_lang("Disconnected", sys_lang));
             }
         }
     }
@@ -1432,7 +1428,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t mac_id[15] = "Unknown";
 
             // 發 callback 去問 後輪胎壓MAC ID
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_MAC_ID, (void*)mac_id);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_MAC_ID, (void *)mac_id);
 
             memcpy(value_text, mac_id, sizeof(mac_id));
         }
@@ -1443,13 +1439,15 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
             uint8_t protocol = 0;
 
             // 發 callback 去問 後輪胎壓 Protocol
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_PROTOCOL, (void*)&protocol);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_PROTOCOL, (void *)&protocol);
 
             if (protocol == 1) {
                 sprintf(value_text, "%s", "Bluetooth");
-            } else if (protocol == 2) {
+            }
+            else if (protocol == 2) {
                 sprintf(value_text, "%s", "ANT+");
-            } else {
+            }
+            else {
                 sprintf(value_text, "%s", "--");
             }
         }
@@ -1457,9 +1455,8 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
 
     // xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     if (strcmp(menu->title, "Left RideControl") == 0) {
-
         uint8_t left_remote_conn = 0;
-        SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_CONNECTED, (void*)&left_remote_conn);
+        SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_CONNECTED, (void *)&left_remote_conn);
 
         if (left_remote_conn == 1) {       // Ready to pair
             sprintf(value_text, "%s", "Ready to pair");
@@ -1474,44 +1471,42 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
 
     if (strcmp(menu->title, "Model ID") == 0) {
         if (strcmp(menu->parent->title, "Left RideControl") == 0) {
-
             RemoteAirInfo left_remote_airs = {0};
-            SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_AIR_INFO, (void*)&left_remote_airs);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_AIR_INFO, (void *)&left_remote_airs);
             memcpy(value_text, left_remote_airs.info.ble_name, sizeof(left_remote_airs.info.ble_name));
         }
     }
 
     if (strcmp(menu->title, "ID") == 0) {
         if (strcmp(menu->parent->title, "Left RideControl") == 0) {
-
             RemoteAirInfo left_remote_airs = {0};
-            SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_AIR_INFO, (void*)&left_remote_airs);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_AIR_INFO, (void *)&left_remote_airs);
             memcpy(value_text, left_remote_airs.info.mac_id, sizeof(left_remote_airs.info.mac_id));
         }
     }
 
     if (strcmp(menu->title, "Protocol") == 0) {
         if (strcmp(menu->parent->title, "Left RideControl") == 0) {
-
             RemoteAirInfo left_remote_airs = {0};
-            SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_AIR_INFO, (void*)&left_remote_airs);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_AIR_INFO, (void *)&left_remote_airs);
 
             if (left_remote_airs.info.protocol == ProtocolType_BLE) {
                 sprintf(value_text, "%s", "Bluetooth");
-            } else if (left_remote_airs.info.protocol == ProtocolType_ANT) {
+            }
+            else if (left_remote_airs.info.protocol == ProtocolType_ANT) {
                 sprintf(value_text, "%s", "ANT+");
-            } else {
+            }
+            else {
                 sprintf(value_text, "%s", "--");
             }
         }
     }
 
     RemoteAirInfo left_remote_airs = {0};
-    SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_AIR_INFO, (void*)&left_remote_airs);
+    SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_AIR_INFO, (void *)&left_remote_airs);
 
     if (left_remote_airs.has_info && left_remote_airs.info.cards_count > 0) {
         for (int i = 0; i < left_remote_airs.info.cards_count; i++) {
-
             if (strcmp(menu->title, left_remote_airs.info.cards[i].item) == 0) {
                 if (strcmp(menu->parent->title, "Left RideControl") == 0) {
                     strcpy(value_text, left_remote_airs.info.cards[i].value_str);
@@ -1524,7 +1519,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
     // xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     if (strcmp(menu->title, "Right RideControl") == 0) {
         uint8_t right_remote_conn = 0;
-        SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_CONNECTED, (void*)&right_remote_conn);
+        SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_CONNECTED, (void *)&right_remote_conn);
 
         if (right_remote_conn == 1) {       // Ready to pair
             sprintf(value_text, "%s", "Ready to pair");
@@ -1540,7 +1535,7 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
     if (strcmp(menu->title, "Model ID") == 0) {
         if (strcmp(menu->parent->title, "Right RideControl") == 0) {
             RemoteAirInfo right_remote_airs = {0};
-            SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_AIR_INFO, (void*)&right_remote_airs);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_AIR_INFO, (void *)&right_remote_airs);
             memcpy(value_text, right_remote_airs.info.ble_name, sizeof(right_remote_airs.info.ble_name));
         }
     }
@@ -1548,33 +1543,33 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
     if (strcmp(menu->title, "ID") == 0) {
         if (strcmp(menu->parent->title, "Right RideControl") == 0) {
             RemoteAirInfo right_remote_airs = {0};
-            SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_AIR_INFO, (void*)&right_remote_airs);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_AIR_INFO, (void *)&right_remote_airs);
             memcpy(value_text, right_remote_airs.info.mac_id, sizeof(right_remote_airs.info.mac_id));
         }
     }
 
     if (strcmp(menu->title, "Protocol") == 0) {
         if (strcmp(menu->parent->title, "Right RideControl") == 0) {
-
             RemoteAirInfo right_remote_airs = {0};
-            SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_AIR_INFO, (void*)&right_remote_airs);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_AIR_INFO, (void *)&right_remote_airs);
 
             if (right_remote_airs.info.protocol == ProtocolType_BLE) {
                 sprintf(value_text, "%s", "Bluetooth");
-            } else if (right_remote_airs.info.protocol == ProtocolType_ANT) {
+            }
+            else if (right_remote_airs.info.protocol == ProtocolType_ANT) {
                 sprintf(value_text, "%s", "ANT+");
-            } else {
+            }
+            else {
                 sprintf(value_text, "%s", "--");
             }
         }
     }
 
     RemoteAirInfo right_remote_airs = {0};
-    SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_AIR_INFO, (void*)&right_remote_airs);
+    SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_AIR_INFO, (void *)&right_remote_airs);
 
     if (right_remote_airs.has_info && right_remote_airs.info.cards_count > 0) {
         for (int i = 0; i < right_remote_airs.info.cards_count; i++) {
-
             if (strcmp(menu->title, right_remote_airs.info.cards[i].item) == 0) {
                 if (strcmp(menu->parent->title, "Right RideControl") == 0) {
                     strcpy(value_text, right_remote_airs.info.cards[i].value_str);
@@ -1583,11 +1578,9 @@ void Set_OptionValueByMenuItem(char* value_text, uint16_t size_of_value , MenuIt
         }
     }
     // xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-
 }
 
-void Set_OptionSwitchByMenuItem(uint8_t* sw, MenuItem *menu){
-
+void Set_OptionSwitchByMenuItem(uint8_t *sw, MenuItem *menu) {
     // ======== Settings/Data Screen/Add screen/Screen N =========
     if (strcmp(menu->title, "Screen ") == 0) {
         if (strcmp(menu->parent->title, "Add screen") == 0) {
@@ -1651,31 +1644,27 @@ void Set_OptionSwitchByMenuItem(uint8_t* sw, MenuItem *menu){
 
     if (strcmp(menu->title, "Front light") == 0) {
         if (strcmp(menu->parent->title, "Bike light") == 0) {
-            bool  front_light_sw = false;
+            bool front_light_sw = false;
             SLF_EVENT_HANDLER(SLF_EVT_GET_FRONT_LIGHT_STATUS, &front_light_sw);
             *sw = (uint8_t)front_light_sw;
         }
     }
-
 }
 
-void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, MenuItem *menu){
-
+void Set_FewOptionText_ByMenuItem(char *option_text, uint16_t size_of_value, MenuItem *menu) {
     if (strcmp(menu->parent->title, "E-Shift Adjustments") == 0) {
         if (menu->parent->number_value == 0xEA1) {
-            DescriptionBlock_SetString((char*)get_str_by_lang("Do you want to adjust now?", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Do you want to adjust now?", sys_lang));
 
             if (menu->title_id == 1) {
-
-                if (menu->title) { // 把 {options n} 替換掉
+                if (menu->title) {  // 把 {options n} 替換掉
                     free(menu->title);
                     menu->title = strdup("Yes");
                 }
                 sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
-
-            } else if (menu->title_id == 2) {
-
-                if (menu->title) { // 把 {options n} 替換掉
+            }
+            else if (menu->title_id == 2) {
+                if (menu->title) {  // 把 {options n} 替換掉
                     free(menu->title);
                     menu->title = strdup("No");
                 }
@@ -1683,10 +1672,10 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
             }
         }
         else if (menu->parent->number_value == 0xEA2) {
-            DescriptionBlock_SetString((char*)get_str_by_lang("Device no response for 5 seconds. Adjustment cancelled. Please try again.", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Device no response for 5 seconds. Adjustment cancelled. Please try again.", sys_lang));
 
             if (menu->title_id == 1) {
-                if (menu->title) { // 把 {options n} 替換掉
+                if (menu->title) {  // 把 {options n} 替換掉
                     free(menu->title);
                     menu->title = strdup("Confirm");
                 }
@@ -1697,19 +1686,17 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
 
     // =========================================== Settings/Riding/Trip/Reset Trip =============================================================
     if (strcmp(menu->parent->title, "Reset Trip distance") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Do you want to reset the trip information? Press confirm to erase all trip data.", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Do you want to reset the trip information? Press confirm to erase all trip data.", sys_lang));
 
         if (menu->title_id == 1) {
-
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Yes");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
-
-        } else if (menu->title_id == 2) {
-
-            if (menu->title) { // 把 {options n} 替換掉
+        }
+        else if (menu->title_id == 2) {
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("No");
             }
@@ -1720,19 +1707,17 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
 
     // =================== Settings/Data Screen/Default screen ===========================
     if (strcmp(menu->parent->title, "Restore default ") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Are you sure you want to reset to the default data screen?", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Are you sure you want to reset to the default data screen?", sys_lang));
 
         if (menu->title_id == 1) {
-
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Yes");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
-
-        } else if (menu->title_id == 2) {
-
-            if (menu->title) { // 把 {options n} 替換掉
+        }
+        else if (menu->title_id == 2) {
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("No");
             }
@@ -1743,25 +1728,23 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
 
     // ============== Settings/Accessories/Add accessories -> Protocol ================================================================================
     if (strcmp(menu->parent->title, "Protocol") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Please identify the wireless protocol", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Please identify the wireless protocol", sys_lang));
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Return");
             }
-
-        } else if (menu->title_id == 2) {
-
-            if (menu->title) { // 把 {options n} 替換掉
+        }
+        else if (menu->title_id == 2) {
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("ANT+");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
-
-        } else if (menu->title_id == 3) {
-
-            if (menu->title) { // 把 {options n} 替換掉
+        }
+        else if (menu->title_id == 3) {
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Bluetooth");
             }
@@ -1771,49 +1754,49 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
     // ============== Settings/Accessories/Add accessories -> Protocol ================================================================================
 
     // ============== Settings/Accessories/Add accessories -> Remote Air -> Role ================================================================================
-    if (menu->parent->number_value == 0x4CA2) {   // 0x4CA2 選擇Remote Air 角色
-        DescriptionBlock_SetString((char*)get_str_by_lang("Select your accessory", sys_lang));
+    if (menu->parent->number_value == 0x4CA2) {  // 0x4CA2 選擇Remote Air 角色
+        DescriptionBlock_SetString((char *)get_str_by_lang("Select your accessory", sys_lang));
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Left");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
         }
         else if (menu->title_id == 2) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Right");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
         }
     }
-    else if (menu->parent->number_value == 0x4CA3) {   // 0x4CA3 選擇Tire Checker 位置
-        DescriptionBlock_SetString((char*)get_str_by_lang("Select your accessory", sys_lang));
-        
+    else if (menu->parent->number_value == 0x4CA3) {  // 0x4CA3 選擇Tire Checker 位置
+        DescriptionBlock_SetString((char *)get_str_by_lang("Select your accessory", sys_lang));
+
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Front");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
         }
         else if (menu->title_id == 2) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Rear");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
         }
     }
-    
+
     if (strcmp(menu->parent->title, "Add accessories") == 0) {
-        if (menu->parent->number_value == 0x4CA4) {   // 0x4CA4 提示已配對
-            DescriptionBlock_SetString((char*)get_str_by_lang("This accessory is already paired. Do you want to remove it and pair a new one?", sys_lang));
-            
+        if (menu->parent->number_value == 0x4CA4) {  // 0x4CA4 提示已配對
+            DescriptionBlock_SetString((char *)get_str_by_lang("This accessory is already paired. Do you want to remove it and pair a new one?", sys_lang));
+
             if (menu->title_id == 1) {
-                if (menu->title) { // 把 {options n} 替換掉
+                if (menu->title) {  // 把 {options n} 替換掉
                     free(menu->title);
                     menu->title = strdup("Yes");
                 }
@@ -1821,7 +1804,7 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
             }
 
             if (menu->title_id == 2) {
-                if (menu->title) { // 把 {options n} 替換掉
+                if (menu->title) {  // 把 {options n} 替換掉
                     free(menu->title);
                     menu->title = strdup("No");
                 }
@@ -1833,10 +1816,10 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
 
     // =============================== Settings/System/Unit =============================================================
     if (strcmp(menu->parent->title, "Unit") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Select Metric (kg, m) or Imperial units (lb, ft).", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Select Metric (kg, m) or Imperial units (lb, ft).", sys_lang));
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Metric");
             }
@@ -1844,22 +1827,21 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
         }
 
         if (menu->title_id == 2) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Imperial");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
         }
-
     }
     // =============================== Settings/System/Unit =============================================================
 
     // =================== Settings/System/Restore default ===========================================================================================================================================
     if (strcmp(menu->parent->title, "Restore default") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Are you sure you want to restore this device to default?", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Are you sure you want to restore this device to default?", sys_lang));
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("No");
             }
@@ -1867,32 +1849,32 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
         }
 
         if (menu->title_id == 2) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Yes");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
         }
 
-        Slf_Title_Text1->widget.color = (ITUColor){ 255, 255, 0, 0 };
-        Slf_Title_ScrollText1->text.widget.color = (ITUColor){ 255, 255, 0, 0 };
+        Slf_Title_Text1->widget.color            = (ITUColor){255, 255, 0, 0};
+        Slf_Title_ScrollText1->text.widget.color = (ITUColor){255, 255, 0, 0};
     }
     // =================== Settings/System/Restore default ===========================================================================================================================================
 
     // ======================== First Use/Welcome ============================================================================
     if (strcmp(menu->parent->title, "Welcome") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Select with the up/down button and confirm with the middle key.", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Select with the up/down button and confirm with the middle key.", sys_lang));
 
         if (menu->parent->refresh == 1) {
             // ======================= Big Icon 128px ==============================================================================
             ituWidgetSetPosition(Slf_icon128px_Container, 56, 118);
-            extractIcon_toContainer_fromSprite_byIndex(Slf_icon128px_Container, icon128px, 6); //  6: icon128px_07-buttonGuide.png
+            extractIcon_toContainer_fromSprite_byIndex(Slf_icon128px_Container, icon128px, 6);  //  6: icon128px_07-buttonGuide.png
             // ======================= Big Icon 128px ==============================================================================
             menu->parent->refresh = 0;
         }
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Confirm");
             }
@@ -1902,10 +1884,10 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
     // ======================== First Use/Welcome ============================================================================
 
     if (strcmp(menu->parent->title, "Lock My eBike") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Are you ready to lock your eBike?", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Are you ready to lock your eBike?", sys_lang));
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Yes");
             }
@@ -1913,7 +1895,7 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
         }
 
         if (menu->title_id == 2) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("No");
             }
@@ -1922,10 +1904,10 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
     }
 
     if (strcmp(menu->parent->title, "Power Lock") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Lock up every time you press the power button.", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Lock up every time you press the power button.", sys_lang));
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Yes");
             }
@@ -1933,7 +1915,7 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
         }
 
         if (menu->title_id == 2) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("No");
             }
@@ -1943,7 +1925,6 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
 
     if (strcmp(menu->parent->title, "Auto Lock") == 0) {
         if (menu->parent->number_value == 0xBF0) {
-
             uint8_t no_touch_timeout = slf_no_touch_timeout;
             uint8_t descript_text[500];
             sprintf(descript_text, get_str_by_lang("Your eBike will lock in %d seconds. Press any key to cancel.", sys_lang), no_touch_timeout);
@@ -1953,13 +1934,13 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
             if (menu->parent->refresh == 1) {
                 // ======================= Big Icon 128px ==============================================================================
                 ituWidgetSetPosition(Slf_icon128px_Container, 56, 118);
-                extractIcon_toContainer_fromSprite_byIndex(Slf_icon128px_Container, icon128px, 1); //  1: icon128px_02-lock.png
+                extractIcon_toContainer_fromSprite_byIndex(Slf_icon128px_Container, icon128px, 1);  //  1: icon128px_02-lock.png
                 // ======================= Big Icon 128px ==============================================================================
                 menu->parent->refresh = 0;
             }
 
             if (menu->title_id == 1) {
-                if (menu->title) { // 把 {options n} 替換掉
+                if (menu->title) {  // 把 {options n} 替換掉
                     free(menu->title);
                     menu->title = strdup("Confirm");
                 }
@@ -1970,12 +1951,12 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
 
     if (strcmp(menu->parent->title, "Auto Lock") == 0) {
         if (menu->parent->number_value == 0xAF8) {
-            DescriptionBlock_SetString((char*)get_str_by_lang("Please select how long your eBike can be untouched before it locks automatically. Don’t worry we’ll give you a heads-up before it does, so you can cancel if needed.", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Please select how long your eBike can be untouched before it locks automatically. Don’t worry we’ll give you a heads-up before it does, so you can cancel if needed.", sys_lang));
 
             if (sys_lang == LANG_FR) Slf_MultiLinesText_offsetPosition(0, -8);
 
             if (menu->title_id == 1) {
-                if (menu->title) { // 把 {options n} 替換掉
+                if (menu->title) {  // 把 {options n} 替換掉
                     free(menu->title);
                     menu->title = strdup("Confirm");
                 }
@@ -1984,7 +1965,7 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
         }
 
         if (menu->parent->number_value == 0xAF9) {
-            DescriptionBlock_SetString((char*)get_str_by_lang("", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("", sys_lang));
 
             uint8_t no_touch_timeout;
 
@@ -1997,7 +1978,7 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
             }
 
             if (menu->title_id == 4) {
-                if (menu->title) { // 把 {options n} 替換掉
+                if (menu->title) {  // 把 {options n} 替換掉
                     free(menu->title);
                     menu->title = strdup("Off");
                 }
@@ -2008,10 +1989,10 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
 
     // =============================== Settings/System/ANT+ Broadcast =============================================================
     if (strcmp(menu->parent->title, "ANT+ Broadcast") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Do you want to allow compatible devices to receive data via ANT+?", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Do you want to allow compatible devices to receive data via ANT+?", sys_lang));
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Yes");
             }
@@ -2019,7 +2000,7 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
         }
 
         if (menu->title_id == 2) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("No");
             }
@@ -2029,10 +2010,10 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
     // =============================== Settings/System/ANT+ Broadcast =============================================================
 
     if (menu->parent->number_value == 0xFD) {  // 0xFD = Forget Device Yes/No 頁面
-        DescriptionBlock_SetString((char*)get_str_by_lang("Are you sure you want to remove this device?", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Are you sure you want to remove this device?", sys_lang));
 
         if (menu->title_id == 1) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("Yes");
             }
@@ -2040,30 +2021,30 @@ void Set_FewOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Men
         }
 
         if (menu->title_id == 2) {
-            if (menu->title) { // 把 {options n} 替換掉
+            if (menu->title) {  // 把 {options n} 替換掉
                 free(menu->title);
                 menu->title = strdup("No");
             }
             sprintf(option_text, "%s", get_str_by_lang(menu->title, sys_lang));
         }
     }
-
 }
 
-void Set_MostOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, MenuItem *menu){
-
+void Set_MostOptionText_ByMenuItem(char *option_text, uint16_t size_of_value, MenuItem *menu) {
     // ========================================== Screen backlight/Brightness Mode ========================================================
     if (strcmp(menu->parent->title, "Brightness Mode") == 0) {
-        DescriptionBlock_SetString((char*)get_str_by_lang("Choose a brightness mode that either adjusts automatically or remains constant.", sys_lang));
+        DescriptionBlock_SetString((char *)get_str_by_lang("Choose a brightness mode that either adjusts automatically or remains constant.", sys_lang));
 
         uint8_t select_brightnessMode_idx = menu->parent->number_value;
 
-        if (select_brightnessMode_idx == 1) {           // Auto = 1
-            sprintf(option_text, "%s", (char*)get_str_by_lang("Auto", sys_lang));
-        } else if (select_brightnessMode_idx == 2) {    // Day  = 2
-            sprintf(option_text, "%s", (char*)get_str_by_lang("Day mode", sys_lang));
-        } else if (select_brightnessMode_idx == 3) {    // Night = 3
-            sprintf(option_text, "%s", (char*)get_str_by_lang("Night mode", sys_lang));
+        if (select_brightnessMode_idx == 1) {       // Auto = 1
+            sprintf(option_text, "%s", (char *)get_str_by_lang("Auto", sys_lang));
+        }
+        else if (select_brightnessMode_idx == 2) {  // Day  = 2
+            sprintf(option_text, "%s", (char *)get_str_by_lang("Day mode", sys_lang));
+        }
+        else if (select_brightnessMode_idx == 3) {  // Night = 3
+            sprintf(option_text, "%s", (char *)get_str_by_lang("Night mode", sys_lang));
         }
     }
     // ========================================== Screen backlight/Brightness Mode ========================================================
@@ -2071,18 +2052,19 @@ void Set_MostOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Me
     // ============== Settings/Data Screen/Edit Screen N/Field N ===============================
     if (strcmp(menu->parent->title, "Field ") == 0) {
         if (strcmp(menu->parent->retMenu->title, "Edit screen") == 0) {
-            DescriptionBlock_SetString((char*)get_str_by_lang("Select the information to be displayed", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Select the information to be displayed", sys_lang));
 
-            uint8_t fd_idx = menu->parent->number_value;
-            const char* fieldName = FieldData_Strings[fd_idx];
+            uint8_t     fd_idx    = menu->parent->number_value;
+            const char *fieldName = FieldData_Strings[fd_idx];
 
             if (fd_idx == 0) {
                 IncArrow_icon_container->widget.alpha = 255 * 0.3;
-            } else if (fd_idx == (FD_TOTAL_NUM - 1)) {
+            }
+            else if (fd_idx == (FD_TOTAL_NUM - 1)) {
                 DecArrow_icon_container->widget.alpha = 255 * 0.3;
             }
 
-            if (menu->title) { // 把 {Options N} 替換掉
+            if (menu->title) {  // 把 {Options N} 替換掉
                 free(menu->title);
                 menu->title = strdup(fieldName);
             }
@@ -2095,11 +2077,12 @@ void Set_MostOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Me
     // ============== Settings/System/Language ==================================================
     if (strcmp(menu->parent->title, "Language") == 0) {
         if (strcmp(menu->parent->retMenu->title, "Settings") == 0 || strcmp(menu->parent->retMenu->title, "Welcome") == 0) {
-            DescriptionBlock_SetString((char*)get_str_by_lang("Select your language", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Select your language", sys_lang));
 
             if (sys_lang == 0) {
                 IncArrow_icon_container->widget.alpha = 255 * 0.3;
-            } else if (sys_lang == (NUM_LANGUAGES - 1)) {
+            }
+            else if (sys_lang == (NUM_LANGUAGES - 1)) {
                 DecArrow_icon_container->widget.alpha = 255 * 0.3;
             }
 
@@ -2111,23 +2094,24 @@ void Set_MostOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Me
     // ================================== Settings/Accessories/Add accessories =================================================
     if (strcmp(menu->parent->title, "Add accessories") == 0) {
         if (strcmp(menu->parent->retMenu->title, "Settings") == 0 && menu->parent->number_value == 0x4CA1) {
-            DescriptionBlock_SetString((char*)get_str_by_lang("Select your accessory", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Select your accessory", sys_lang));
 
             if (options_select_index == 0) {
                 IncArrow_icon_container->widget.alpha = 255 * 0.3;
-            } else if (options_select_index == (ACCESSORY_TYPE_NUM - 1)) {
+            }
+            else if (options_select_index == (ACCESSORY_TYPE_NUM - 1)) {
                 DecArrow_icon_container->widget.alpha = 255 * 0.3;
             }
 
             // 重刷 type選擇頁面(0x4CA1) 同時reset配對目標參數
             memset(&bond_accessory, 0x00, sizeof(AccessoryModule));
 
-            sprintf(option_text, "%s", get_str_by_lang((char*)Acc_type_List[options_select_index], sys_lang));
+            sprintf(option_text, "%s", get_str_by_lang((char *)Acc_type_List[options_select_index], sys_lang));
         }
     }
 
-    if (menu->parent->number_value == 0x4CDE1) { // 0x4CDE1 選擇 Aegis Model
-        DescriptionBlock_SetString((char*)get_str_by_lang("Select your accessory", sys_lang));
+    if (menu->parent->number_value == 0x4CDE1) {  // 0x4CDE1 選擇 Aegis Model
+        DescriptionBlock_SetString((char *)get_str_by_lang("Select your accessory", sys_lang));
 
         if (AEGIS_MODEL_NUM == 1) {
             IncArrow_icon_container->widget.alpha = 255 * 0.3;
@@ -2136,16 +2120,17 @@ void Set_MostOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Me
         else if (AEGIS_MODEL_NUM > 1) {
             if (options_select_index == 0) {
                 IncArrow_icon_container->widget.alpha = 255 * 0.3;
-            } else if (options_select_index == (AEGIS_MODEL_NUM - 1)) {
+            }
+            else if (options_select_index == (AEGIS_MODEL_NUM - 1)) {
                 DecArrow_icon_container->widget.alpha = 255 * 0.3;
             }
         }
 
-        sprintf(option_text, "%s", get_str_by_lang((char*)aegis_model_List[options_select_index], sys_lang));
+        sprintf(option_text, "%s", get_str_by_lang((char *)aegis_model_List[options_select_index], sys_lang));
     }
 
-    if (menu->parent->number_value == 0x4CDE2) { // 0x4CDE2 選擇 RideControl Model
-        DescriptionBlock_SetString((char*)get_str_by_lang("Select your accessory", sys_lang));
+    if (menu->parent->number_value == 0x4CDE2) {  // 0x4CDE2 選擇 RideControl Model
+        DescriptionBlock_SetString((char *)get_str_by_lang("Select your accessory", sys_lang));
 
         if (RIDECONTROL_MODEL_NUM == 1) {
             IncArrow_icon_container->widget.alpha = 255 * 0.3;
@@ -2154,70 +2139,69 @@ void Set_MostOptionText_ByMenuItem(char* option_text, uint16_t size_of_value, Me
         else if (RIDECONTROL_MODEL_NUM > 1) {
             if (options_select_index == 0) {
                 IncArrow_icon_container->widget.alpha = 255 * 0.3;
-            } else if (options_select_index == (RIDECONTROL_MODEL_NUM - 1)) {
+            }
+            else if (options_select_index == (RIDECONTROL_MODEL_NUM - 1)) {
                 DecArrow_icon_container->widget.alpha = 255 * 0.3;
             }
         }
 
-        sprintf(option_text, "%s", get_str_by_lang((char*)ridecontrol_model_List[options_select_index], sys_lang));
+        sprintf(option_text, "%s", get_str_by_lang((char *)ridecontrol_model_List[options_select_index], sys_lang));
     }
     // ================================== Settings/Accessories/Add accessories =================================================
 }
 
-
 void RefreshCardsByMenuItem(MenuItem *menu) {
-
     static uint32_t option_idx;
     static int      pos_y;
 
     while (menu != NULL) {
-
         // xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         if (menu->parent == NULL && menu->root == 1) {
-
             // ===== [Cards Reset] =====
             destroy_all_cards();
 
             // ====================== MENU 標題預設白色 ==================================
-            Slf_Title_Text1->widget.color            = (ITUColor){ 255, 255, 255, 255 };
-            Slf_Title_ScrollText1->text.widget.color = (ITUColor){ 255, 255, 255, 255 };
+            Slf_Title_Text1->widget.color            = (ITUColor){255, 255, 255, 255};
+            Slf_Title_ScrollText1->text.widget.color = (ITUColor){255, 255, 255, 255};
             // ====================== MENU 標題預設白色 ==================================
 
-            ituWidgetSetPosition(IncArrow_icon_container, 240, 320);  //上箭頭 先移到畫面外
-            ituWidgetSetPosition(DecArrow_icon_container, 240, 320);  //下箭頭 先移到畫面外
+            ituWidgetSetPosition(IncArrow_icon_container, 240, 320);   // 上箭頭 先移到畫面外
+            ituWidgetSetPosition(DecArrow_icon_container, 240, 320);   // 下箭頭 先移到畫面外
 
-            ituWidgetSetPosition(Slf_Description_TextBox8, 240, 320); //描述區塊 先移到畫面外
-            Slf_hideMultiLinesText();                                 //New 描述區塊 先移到畫面外
+            ituWidgetSetPosition(Slf_Description_TextBox8, 240, 320);  // 描述區塊 先移到畫面外
+            Slf_hideMultiLinesText();                                  // New 描述區塊 先移到畫面外
 
             // 確認大圖是否要 釋放
             uint8_t release_icon128px = 1;
             if (strcmp(menu->title, "Welcome") == 0 && menu->refresh == 0) {
-                release_icon128px = 0; // do not release icon128px 
+                release_icon128px = 0;  // do not release icon128px
             }
 
             if (strcmp(menu->title, "Auto Lock") == 0 && menu->number_value == 0xBF0 && menu->refresh == 0) {
-                release_icon128px = 0;  // do not release icon128px 
+                release_icon128px = 0;  // do not release icon128px
             }
 
             if (release_icon128px) {
                 destroy_container_icon(Slf_icon128px_Container);
-                ituWidgetSetPosition(Slf_icon128px_Container, 240, 320); // icon128px  先移到畫面外
+                ituWidgetSetPosition(Slf_icon128px_Container, 240, 320);  // icon128px  先移到畫面外
             }
 
-            ituWidgetSetPosition(Slf_SymbolText1, 240, 320);  // 顯示符號 SymbolText (. : -) 先移到畫面外
+            ituWidgetSetPosition(Slf_SymbolText1, 240, 320);              // 顯示符號 SymbolText (. : -) 先移到畫面外
 
-            ituWidgetSetPosition(Slf_SubTitle_Text1, 240, 320);  //先移到畫面外
-            ituWidgetSetPosition(Slf_SubTitle_Text2, 240, 320);  //先移到畫面外
+            ituWidgetSetPosition(Slf_SubTitle_Text1, 240, 320);           // 先移到畫面外
+            ituWidgetSetPosition(Slf_SubTitle_Text2, 240, 320);           // 先移到畫面外
 
             // ================================ MENU Title =========================================================
-            static const char* title_chk;
+            static const char *title_chk;
 
             if (title_chk != get_str_by_lang(menu->title, sys_lang)) {
                 title_chk = get_str_by_lang(menu->title, sys_lang);
 
                 char text[256];
-                if (menu->title_id) sprintf(text, "%s%d", get_str_by_lang(menu->title, sys_lang), menu->title_id);
-                else                sprintf(text, "%s",   get_str_by_lang(menu->title, sys_lang));
+                if (menu->title_id)
+                    sprintf(text, "%s%d", get_str_by_lang(menu->title, sys_lang), menu->title_id);
+                else
+                    sprintf(text, "%s", get_str_by_lang(menu->title, sys_lang));
 
                 // Change Menu Title
                 ituTextSetString(&Slf_Title_ScrollText1->text, text);
@@ -2227,10 +2211,11 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
                 int w_chk, h_chk;
                 ituFtGetTextDimension(text, &w_chk, &h_chk);
 
-                if (w_chk >= Slf_Title_ScrollText1->text.widget.rect.width) { // Show ScrollText
+                if (w_chk >= Slf_Title_ScrollText1->text.widget.rect.width) {  // Show ScrollText
                     ituWidgetSetVisible(Slf_Title_ScrollText1, true);
                     ituWidgetSetVisible(Slf_Title_Text1, false);
-                } else {
+                }
+                else {
                     ituWidgetSetVisible(Slf_Title_ScrollText1, false);
                     ituWidgetSetVisible(Slf_Title_Text1, true);
                 }
@@ -2242,39 +2227,40 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
         }
 
         char text[256];
-        if (menu->indent) sprintf(text, "- %s", get_str_by_lang(menu->title, sys_lang));
-        else              sprintf(text, "%s", get_str_by_lang(menu->title, sys_lang));
+        if (menu->indent)
+            sprintf(text, "- %s", get_str_by_lang(menu->title, sys_lang));
+        else
+            sprintf(text, "%s", get_str_by_lang(menu->title, sys_lang));
 
         if (menu->title_id) sprintf(text, "%s%d", text, menu->title_id);
 
         if (menu->type == MENU_OPTION_RETURN) {
-            add_return_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, &pos_y);
+            add_return_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, &pos_y);
         }
 
-        if (menu->type == MENU_GROUP && menu->root == 0 ) {
+        if (menu->type == MENU_GROUP && menu->root == 0) {
+            add_item_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, text, &pos_y, menu->focus);
 
-            add_item_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, text, &pos_y, menu->focus);
-
-            if (menu->isExpanded) { // 展開
+            if (menu->isExpanded) {                                                   // 展開
                 set_card_icon((ITUContainer *)card_arr[option_idx - 1], 195, 6, 30);  // 30: icon28px_31-down.png
                 set_card_background_alpha((ITUContainer *)card_arr[option_idx - 1], 0);
-            } else {                // 未展開
+            }
+            else {                                                                    // 未展開
                 set_card_icon((ITUContainer *)card_arr[option_idx - 1], 195, 6, 21);  // 21: icon28px_22-right.png
                 set_card_background_alpha((ITUContainer *)card_arr[option_idx - 1], DEFAULT_CARD_ALPHA);
             }
         }
 
         if (menu->type == MENU_OPTION) {
-            add_item_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, text, &pos_y, menu->focus);
+            add_item_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, text, &pos_y, menu->focus);
         }
 
         if (menu->type == MENU_OPTION_WITH_VALUE) {
-
             char value_text[300] = "{value}";
 
             Set_OptionValueByMenuItem(value_text, sizeof(value_text), menu);
 
-            add_item_with_value_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, text, value_text, &pos_y, menu->focus);
+            add_item_with_value_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, text, value_text, &pos_y, menu->focus);
         }
 
         if (menu->type == MENU_OPTION_WITH_VALUE_NO_ICON) {
@@ -2282,20 +2268,18 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             Set_OptionValueByMenuItem(value_text, sizeof(value_text), menu);
 
-            add_item_with_value_option_no_icon((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, text, (char*)get_str_by_lang(value_text, sys_lang), &pos_y, menu->focus);
+            add_item_with_value_option_no_icon((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, text, (char *)get_str_by_lang(value_text, sys_lang), &pos_y, menu->focus);
         }
 
         if (menu->type == MENU_OPTION_WITH_SWITCH) {
-
-            uint8_t sw = 0; // 0:OFF  1:ON
+            uint8_t sw = 0;  // 0:OFF  1:ON
 
             Set_OptionSwitchByMenuItem(&sw, menu);
 
-            add_sw_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, text, sw, &pos_y, menu->focus);
+            add_sw_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, text, sw, &pos_y, menu->focus);
         }
 
         if (menu->type == MOST_OPTIONS) {
-
             displayDefault_DescriptionBlock();
 
             if (menu->focus) {
@@ -2306,12 +2290,11 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             Set_MostOptionText_ByMenuItem(option_text, sizeof(option_text), menu);
 
-            add_most_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus);
+            add_most_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus);
         }
 
         if (menu->type == MOST_OPTIONS_WITH_ICON) {
-
-            int icon_index = -1; // 預設不顯示 icon
+            int icon_index = -1;  // 預設不顯示 icon
 
             displayDefault_DescriptionBlock();
 
@@ -2323,19 +2306,20 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             // =========================================== Front TPMS Bluetooth ====================================================================
             if (strcmp(menu->parent->title, "Front TPMS Bluetooth") == 0) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("Turn on your device and make it available for connection or pairing", sys_lang));
+                DescriptionBlock_SetString((char *)get_str_by_lang("Turn on your device and make it available for connection or pairing", sys_lang));
 
                 if (scan_index == 0) {
                     IncArrow_icon_container->widget.alpha = 255 * 0.3;
-                } else if (scan_index == (SCAN_DEVICE_NUM - 1)) {
+                }
+                else if (scan_index == (SCAN_DEVICE_NUM - 1)) {
                     DecArrow_icon_container->widget.alpha = 255 * 0.3;
                 }
 
                 if (scan_index > 0 && scan_index < (SCAN_DEVICE_NUM - 1)) {
-                    icon_index = 34; // 34: icon28px_35-signal2.png
+                    icon_index = 34;  // 34: icon28px_35-signal2.png
                 }
 
-                if (menu->title) { // 把 {Options N} 替換掉
+                if (menu->title) {    // 把 {Options N} 替換掉
                     free(menu->title);
                     menu->title = strdup(Scan_List_Demo[scan_index]);
                 }
@@ -2344,15 +2328,15 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
             // =========================================== Front TPMS Bluetooth ====================================================================
 
             if (strcmp(menu->parent->title, "Add accessories") == 0) {
-                if (menu->parent->number_value == 0x4CAF) {    // 0x4CAF 掃描中 Scanning...
-                    DescriptionBlock_SetString((char*)get_str_by_lang("Turn on your accessory to activate the connection.", sys_lang));
+                if (menu->parent->number_value == 0x4CAF) {  // 0x4CAF 掃描中 Scanning...
+                    DescriptionBlock_SetString((char *)get_str_by_lang("Turn on your accessory to activate the connection.", sys_lang));
 
                     IncArrow_icon_container->widget.alpha = 255 * 0.3;
                     DecArrow_icon_container->widget.alpha = 255 * 0.3;
 
                     icon_index = -1;
 
-                    if (menu->title) { // 把 {Options N} 替換掉
+                    if (menu->title) {  // 把 {Options N} 替換掉
                         free(menu->title);
                         menu->title = strdup("Scanning...");
                     }
@@ -2361,15 +2345,15 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
             }
 
             if (strcmp(menu->parent->title, "Add accessories") == 0) {
-                if (menu->parent->number_value == 0x404FD) {    // 0x404FD Not Found 掃描 Timeout
-                    DescriptionBlock_SetString((char*)get_str_by_lang("Turn on your accessory to activate the connection.", sys_lang));
+                if (menu->parent->number_value == 0x404FD) {  // 0x404FD Not Found 掃描 Timeout
+                    DescriptionBlock_SetString((char *)get_str_by_lang("Turn on your accessory to activate the connection.", sys_lang));
 
                     IncArrow_icon_container->widget.alpha = 255 * 0.3;
                     DecArrow_icon_container->widget.alpha = 255 * 0.3;
 
                     icon_index = -1;
 
-                    if (menu->title) { // 把 {Options N} 替換掉
+                    if (menu->title) {  // 把 {Options N} 替換掉
                         free(menu->title);
                         menu->title = strdup("Accessory not found");
                     }
@@ -2378,15 +2362,14 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
             }
 
             if (strcmp(menu->parent->title, "Add accessories") == 0) {
-                if (menu->parent->number_value == 0x200FD) {    // 0x200FD Device Found 顯示裝置列表
-                    DescriptionBlock_SetString((char*)get_str_by_lang("Select your accessory", sys_lang));
+                if (menu->parent->number_value == 0x200FD) {  // 0x200FD Device Found 顯示裝置列表
+                    DescriptionBlock_SetString((char *)get_str_by_lang("Select your accessory", sys_lang));
 
                     char scanned_dev_info[64];
 
-                    sprintf(scanned_dev_info, "%s (%s)", scan_result.devices[options_select_index].name,
-                                                        scan_result.devices[options_select_index].mac_id);
+                    sprintf(scanned_dev_info, "%s (%s)", scan_result.devices[options_select_index].name, scan_result.devices[options_select_index].mac_id);
 
-                    if (menu->title) { // 把 {Options N} 替換掉
+                    if (menu->title) {  // 把 {Options N} 替換掉
                         free(menu->title);
                         menu->title = strdup(scanned_dev_info);
                     }
@@ -2394,50 +2377,47 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
                 }
             }
 
-            add_most_option_with_icon((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus, icon_index);
+            add_most_option_with_icon((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus, icon_index);
         }
 
         if (menu->type == CONFIRM_OPTION) {
-
             char option_text[300] = "Confirm";
 
             uint8_t ret_option = false;
 
             if (strcmp(menu->parent->child->title, "Scanning...") == 0) {
-                if (menu->title) { // 如果是 Scanning... 把 Confirm 換成 Return
+                if (menu->title) {  // 如果是 Scanning... 把 Confirm 換成 Return
                     free(menu->title);
                     menu->title = strdup("Return");
                 }
                 ret_option = true;
             }
 
-            add_confirm_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, (char*)get_str_by_lang((char*)option_text, sys_lang), &pos_y, menu->focus, ret_option);
+            add_confirm_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, (char *)get_str_by_lang((char *)option_text, sys_lang), &pos_y, menu->focus, ret_option);
         }
 
         if (menu->type == FEW_OPTIONS) {
-
             displayDefault_DescriptionBlock();
 
             char option_text[300] = "{Options N}";
 
             Set_FewOptionText_ByMenuItem(option_text, sizeof(option_text), menu);
 
-            uint8_t options_amount = RefreshMenuIndex(menu->parent) - 1; // 確認有幾個選項
-            uint8_t ret_option     = false; // 預設沒有 Return Option
+            uint8_t options_amount = RefreshMenuIndex(menu->parent) - 1;  // 確認有幾個選項
+            uint8_t ret_option     = false;                               // 預設沒有 Return Option
 
             // ======= Settings/Accessories/Add accessories -> Protocol ==========
             if (strcmp(menu->parent->title, "Protocol") == 0) {
-                ret_option = 1;   // Protocol 選單 第一個選項需要替換成 Return Icon
+                ret_option = 1;  // Protocol 選單 第一個選項需要替換成 Return Icon
             }
             // ======= Settings/Accessories/Add accessories -> Protocol ==========
 
-            add_few_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount, ret_option);
+            add_few_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount, ret_option);
         }
 
         if (menu->type == NUMBER_OPTIONS) {
-
-            uint8_t options_amount   = RefreshMenuIndex(menu->parent) - 1; // 確認有幾個選項
-            uint8_t value_box_amount = options_amount - 1;                 // -1 扣除 [Confirm Option]
+            uint8_t options_amount   = RefreshMenuIndex(menu->parent) - 1;  // 確認有幾個選項
+            uint8_t value_box_amount = options_amount - 1;                  // -1 扣除 [Confirm Option]
 
             displayDefault_DescriptionBlock();
 
@@ -2459,39 +2439,38 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             // ========================================== Screen backlight/Day Brightness ========================================================
             if (strcmp(menu->parent->title, "Day Brightness") == 0) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("Please select the day mode backlight brightness.", sys_lang));
+                DescriptionBlock_SetString((char *)get_str_by_lang("Please select the day mode backlight brightness.", sys_lang));
             }
             // ========================================== Screen backlight/Day Brightness ========================================================
 
             // ========================================== Screen backlight/Night Brightness ========================================================
             if (strcmp(menu->parent->title, "Night Brightness") == 0) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("Please select the night mode backlight brightness.", sys_lang));
+                DescriptionBlock_SetString((char *)get_str_by_lang("Please select the night mode backlight brightness.", sys_lang));
             }
             // ========================================== Screen backlight/Night Brightness ========================================================
 
             // ======================================= Screen backlight/Fixed backlight =============================================
             if (strcmp(menu->parent->title, "Fixed backlight") == 0) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("Please select the desired Fixed backlight brightness", sys_lang));
+                DescriptionBlock_SetString((char *)get_str_by_lang("Please select the desired Fixed backlight brightness", sys_lang));
             }
             // ======================================= Screen backlight/Fixed backlight =============================================
 
             if (strcmp(menu->parent->title, "Tire pressure upper limit") == 0 || strcmp(menu->parent->title, "Tire pressure lower limit") == 0) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("Please refer to the pressure range on the tire sidewall and setup a proper value of alarm.", sys_lang));
+                DescriptionBlock_SetString((char *)get_str_by_lang("Please refer to the pressure range on the tire sidewall and setup a proper value of alarm.", sys_lang));
                 Slf_Description_TextBox8->text.letterSpacing = 0;
-                //ituWidgetSetPosition(Slf_Description_TextBox8, 7, 48);
+                // ituWidgetSetPosition(Slf_Description_TextBox8, 7, 48);
             }
 
             char option_text[300] = "N";
 
             sprintf(option_text, "%d", menu->number_value);
 
-            add_number_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount);
+            add_number_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount);
         }
 
         if (menu->type == PINCODE_OPTIONS) {
-
-            uint8_t options_amount   = RefreshMenuIndex(menu->parent) - 1; // 確認有幾個選項
-            uint8_t value_box_amount = options_amount - 1;                 // -1 扣除 [Confirm Option]
+            uint8_t options_amount   = RefreshMenuIndex(menu->parent) - 1;  // 確認有幾個選項
+            uint8_t value_box_amount = options_amount - 1;                  // -1 扣除 [Confirm Option]
 
             displayDefault_DescriptionBlock();
 
@@ -2513,63 +2492,61 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             // ========================================== Screen backlight/Day mode ========================================================
             if (strcmp(menu->parent->title, "Enter Code") == 0) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("Enter your personal 4-digit code to unlock this eBike.", sys_lang));
+                DescriptionBlock_SetString((char *)get_str_by_lang("Enter your personal 4-digit code to unlock this eBike.", sys_lang));
             }
             // ========================================== Screen backlight/Day mode ========================================================
 
-            //#define BLANK_IF_NOT_ENTERED
+            // #define BLANK_IF_NOT_ENTERED
 #ifdef BLANK_IF_NOT_ENTERED
             char option_text[300] = "";
 #else
             char option_text[300] = "•";
 #endif
-            //char option_text[300] = "＊";
-            //char option_text[300] = "*";
-            //char option_text[300] = "•";
-            //char option_text[300] = "";
+            // char option_text[300] = "＊";
+            // char option_text[300] = "*";
+            // char option_text[300] = "•";
+            // char option_text[300] = "";
 
 #ifdef BLANK_IF_NOT_ENTERED
-             if (menu->isExpanded == true) sprintf(option_text, "%s", "•");  // 已編輯才顯示 •
+            if (menu->isExpanded == true) sprintf(option_text, "%s", "•");  // 已編輯才顯示 •
 #endif
 
             if (menu->focus) {
-                sprintf(option_text, "%d", menu->number_value); // 顯示編輯中的PIN Code
+                sprintf(option_text, "%d", menu->number_value);          // 顯示編輯中的PIN Code
 
 #ifdef BLANK_IF_NOT_ENTERED
                 if (menu->isExpanded == false) menu->isExpanded = true;  // 紀錄是否已編輯
 #endif
-
             }
 
-            add_pincode_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount);
+            add_pincode_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount);
         }
 
         if (menu->type == NUMBER_WITH_DECIMAL_OPTIONS) {
-
             // ========= 顯示符號 SymbolText (. : -)==========
             ituTextSetFontSize(Slf_SymbolText1, 60);
             ituTextSetString(Slf_SymbolText1, ".");
             // ========= 顯示符號 SymbolText (. : -)==========
 
-            uint8_t options_amount   = RefreshMenuIndex(menu->parent) - 1; // 確認有幾個選項
-            uint8_t value_box_amount = options_amount - 1;                 // -1 扣除 [Confirm Option]
+            uint8_t options_amount   = RefreshMenuIndex(menu->parent) - 1;  // 確認有幾個選項
+            uint8_t value_box_amount = options_amount - 1;                  // -1 扣除 [Confirm Option]
 
             // ============================ 上下箭頭 ==========================================
             if (menu->focus) {
                 int arrow_pos_x = 0;
 
-                if (value_box_amount == 4) { 
-                    arrow_pos_x = 18 + (menu->title_id - 1) * 54; 
+                if (value_box_amount == 4) {
+                    arrow_pos_x = 18 + (menu->title_id - 1) * 54;
                     if (menu->title_id - 1 == 3) arrow_pos_x += 12;
                 }
 
-                if (value_box_amount == 3) { 
-                    arrow_pos_x = 28 + (menu->title_id - 1) * 74; 
+                if (value_box_amount == 3) {
+                    arrow_pos_x = 28 + (menu->title_id - 1) * 74;
                     if (menu->title_id - 1 == 2) arrow_pos_x += 12;
                 }
 
-                if (value_box_amount == 2) { 
-                    arrow_pos_x = 48 + (menu->title_id - 1) * 123; 
+                if (value_box_amount == 2) {
+                    arrow_pos_x = 48 + (menu->title_id - 1) * 123;
                 }
 
                 ituWidgetSetPosition(IncArrow_icon_container, arrow_pos_x, 124);  // 顯示上箭頭
@@ -2578,7 +2555,6 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
                 DecArrow_icon_container->widget.alpha = 255;
             }
             // ============================ 上下箭頭 ==========================================
-
 
             if (value_box_amount == 4) {
                 ituWidgetSetPosition(Slf_SymbolText1, 163, 150);  // 符號位置 SymbolText (. : -)
@@ -2594,18 +2570,17 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             sprintf(option_text, "%d", menu->number_value);
 
-            add_number_with_decimal_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount);
+            add_number_with_decimal_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount);
         }
 
         if (menu->type == NUMBER_WITH_2DECIMAL_OPTIONS) {
-
             // ========= 顯示符號 SymbolText (. : -)==========
             ituTextSetFontSize(Slf_SymbolText1, 60);
             ituTextSetString(Slf_SymbolText1, ".");
             // ========= 顯示符號 SymbolText (. : -)==========
 
-            uint8_t options_amount = RefreshMenuIndex(menu->parent) - 1; // 確認有幾個選項
-            uint8_t value_box_amount = options_amount - 1;                 // -1 扣除 [Confirm Option]
+            uint8_t options_amount   = RefreshMenuIndex(menu->parent) - 1;  // 確認有幾個選項
+            uint8_t value_box_amount = options_amount - 1;                  // -1 扣除 [Confirm Option]
 
             displayDefault_DescriptionBlock();
 
@@ -2634,19 +2609,18 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
             }
             // ============================ 上下箭頭 ==========================================
 
-
             if (value_box_amount == 4) {
                 ituWidgetSetPosition(Slf_SymbolText1, 109, 150);  // 符號位置 SymbolText (. : -)
             }
             if (value_box_amount == 3) {
-                ituWidgetSetPosition(Slf_SymbolText1, 73, 150);  // 符號位置 SymbolText (. : -)
+                ituWidgetSetPosition(Slf_SymbolText1, 73, 150);   // 符號位置 SymbolText (. : -)
             }
             if (value_box_amount == 2) {
                 ituWidgetSetPosition(Slf_SymbolText1, 111, 150);  // 符號位置 SymbolText (. : -)
             }
 
             if (strcmp(menu->parent->title, "Tire pressure upper limit") == 0 || strcmp(menu->parent->title, "Tire pressure lower limit") == 0) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("Please refer to the pressure range on the tire sidewall and setup a proper value of alarm.", sys_lang));
+                DescriptionBlock_SetString((char *)get_str_by_lang("Please refer to the pressure range on the tire sidewall and setup a proper value of alarm.", sys_lang));
                 Slf_Description_TextBox8->text.letterSpacing = 0;
             }
 
@@ -2654,14 +2628,13 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             sprintf(option_text, "%d", menu->number_value);
 
-            add_number_with_2decimal_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount);
+            add_number_with_2decimal_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus, options_amount);
         }
 
         if (menu->type == DATE_OPTIONS) {
-
             displayDefault_DescriptionBlock();
 
-            DescriptionBlock_SetString((char*)get_str_by_lang("Set the date", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Set the date", sys_lang));
 
             // ========= 顯示符號 SymbolText (. : -)==========
             ituTextSetFontSize(Slf_SymbolText1, 40);
@@ -2672,7 +2645,7 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
             // ============================ 上下箭頭 ============================================
             if (menu->focus) {
                 int arrow_pos_x = 0;
-                arrow_pos_x = 45 + (menu->title_id - 1) * 123;
+                arrow_pos_x     = 45 + (menu->title_id - 1) * 123;
 
                 ituWidgetSetPosition(IncArrow_icon_container, arrow_pos_x, 124);  // 顯示上箭頭
                 ituWidgetSetPosition(DecArrow_icon_container, arrow_pos_x, 222);  // 顯示下箭頭
@@ -2683,55 +2656,58 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             char option_text[300] = "DAT";
 
-            if (menu->title_id == 1) {                
+            if (menu->title_id == 1) {
                 sprintf(option_text, "%s", getMonth_str(menu->number_value));
-            } else if (menu->title_id == 2) {
+            }
+            else if (menu->title_id == 2) {
                 sprintf(option_text, "%d", menu->number_value);
             }
 
-            add_date_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus);
+            add_date_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus);
         }
 
         if (menu->type == ESHIFT_ADJUST_OPTIONS) {
-
             displayDefault_DescriptionBlock();
 
             // xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 確認 E-Shift Adjustment 要顯示哪一種描述 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             uint8_t is_remote2_exist = 0;
-            SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE2_EXIST, (void*)&is_remote2_exist);
+            SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE2_EXIST, (void *)&is_remote2_exist);
 
             uint8_t is_r_ring_exist = 0;
-            SLF_EVENT_HANDLER(SLF_EVT_CHECK_RIGHT_RING_EXIST, (void*)&is_r_ring_exist);
+            SLF_EVENT_HANDLER(SLF_EVT_CHECK_RIGHT_RING_EXIST, (void *)&is_r_ring_exist);
 
             uint8_t is_remote1_exist = 0;
-            SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE1_EXIST, (void*)&is_remote1_exist);
+            SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE1_EXIST, (void *)&is_remote1_exist);
 
-            // (1) 顯示: Right ▲/▼ to adjust. Right middle button to switch Gear/Offset. 
+            // (1) 顯示: Right ▲/▼ to adjust. Right middle button to switch Gear/Offset.
             // (2) 顯示: ◀/▶ to adjust. ▲/▼ to switch Gear/Offset.
-            uint8_t eShift_adj_description_type = 1; 
+            uint8_t eShift_adj_description_type = 1;
 
             if (is_remote2_exist) {
                 if (is_r_ring_exist) {
                     eShift_adj_description_type = 1;
-                } else if (is_remote1_exist) {
+                }
+                else if (is_remote1_exist) {
                     eShift_adj_description_type = 2;
                 }
-            } else if (is_remote1_exist) {
+            }
+            else if (is_remote1_exist) {
                 eShift_adj_description_type = 2;
             }
 
             if (eShift_adj_description_type == 1) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("Right ▲/▼ to adjust. Right middle button to switch Gear/Offset.", sys_lang));
-            } else if (eShift_adj_description_type == 2) {
-                DescriptionBlock_SetString((char*)get_str_by_lang("◀/▶ to adjust. ▲/▼ to switch Gear/Offset.", sys_lang));
+                DescriptionBlock_SetString((char *)get_str_by_lang("Right ▲/▼ to adjust. Right middle button to switch Gear/Offset.", sys_lang));
+            }
+            else if (eShift_adj_description_type == 2) {
+                DescriptionBlock_SetString((char *)get_str_by_lang("◀/▶ to adjust. ▲/▼ to switch Gear/Offset.", sys_lang));
             }
             // xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 確認 E-Shift Adjustment 要顯示哪一種描述 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-            ituTextSetString(Slf_SubTitle_Text1, (char*)get_str_by_lang("Offset", sys_lang));
+            ituTextSetString(Slf_SubTitle_Text1, (char *)get_str_by_lang("Offset", sys_lang));
             ituWidgetSetPosition(Slf_SubTitle_Text1, -60, 110);
             ituTextSetFontSize(Slf_SubTitle_Text1, 16);
 
-            ituTextSetString(Slf_SubTitle_Text2, (char*)get_str_by_lang("Gear", sys_lang));
+            ituTextSetString(Slf_SubTitle_Text2, (char *)get_str_by_lang("Gear", sys_lang));
             ituWidgetSetPosition(Slf_SubTitle_Text2, 60, 110);
             ituTextSetFontSize(Slf_SubTitle_Text2, 16);
 
@@ -2752,29 +2728,29 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
             }
             // ============================ 上下箭頭 ==========================================
 
-            int8_t  offset =  0; // 負數顯示 "-"   正數不顯示"+"
-            uint8_t gear   =  0;
+            int8_t  offset = 0;  // 負數顯示 "-"   正數不顯示"+"
+            uint8_t gear   = 0;
 
             // --------- 取得 SG 64F E-Shift 校正檔位相關即時數值 ----------------
-            SLF_EVENT_HANDLER(SLF_EVT_GET_SG_ESHIFT_GEAR_OFFSET, (void*)&offset);
-            SLF_EVENT_HANDLER(SLF_EVT_GET_SG_ESHIFT_GEAR_INDEX , (void*)&gear);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_SG_ESHIFT_GEAR_OFFSET, (void *)&offset);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_SG_ESHIFT_GEAR_INDEX, (void *)&gear);
 
             char option_text[300] = "--";
 
             if (menu->title_id == 1) {
-                if (offset != -128) sprintf(option_text, "%d", offset);   // offset = -128 : 顯示 "--"
-            } else if (menu->title_id == 2) {
-                if (gear != 0) sprintf(option_text, "%d", gear);          // gear = 0      : 顯示 "--"
+                if (offset != -128) sprintf(option_text, "%d", offset);  // offset = -128 : 顯示 "--"
+            }
+            else if (menu->title_id == 2) {
+                if (gear != 0) sprintf(option_text, "%d", gear);         // gear = 0      : 顯示 "--"
             }
 
-            add_eshift_adj_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus);
+            add_eshift_adj_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus);
         }
 
         if (menu->type == YEAR_OPTIONS) {
-
             displayDefault_DescriptionBlock();
 
-            DescriptionBlock_SetString((char*)get_str_by_lang("Set the date", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Set the date", sys_lang));
 
             // ========= 顯示符號 SymbolText (. : -)==========
             ituTextSetFontSize(Slf_SymbolText1, 40);
@@ -2785,7 +2761,7 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
             // ============================ 上下箭頭 ============================================
             if (menu->focus) {
                 int arrow_pos_x = 0;
-                arrow_pos_x = 45 + (menu->title_id - 1) * 123;
+                arrow_pos_x     = 45 + (menu->title_id - 1) * 123;
 
                 ituWidgetSetPosition(IncArrow_icon_container, arrow_pos_x, 124);  // 顯示上箭頭
                 ituWidgetSetPosition(DecArrow_icon_container, arrow_pos_x, 222);  // 顯示下箭頭
@@ -2798,18 +2774,18 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             if (menu->title_id == 1) {
                 sprintf(option_text, "%d", menu->number_value);
-            } else if (menu->title_id == 2) {
+            }
+            else if (menu->title_id == 2) {
                 sprintf(option_text, "%02d", menu->number_value);
             }
 
-            add_date_year_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus);
+            add_date_year_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus);
         }
 
         if (menu->type == TIME_OPTIONS) {
-
             displayDefault_DescriptionBlock();
 
-            DescriptionBlock_SetString((char*)get_str_by_lang("Set the time", sys_lang));
+            DescriptionBlock_SetString((char *)get_str_by_lang("Set the time", sys_lang));
 
             // ========= 顯示符號 SymbolText (. : -)==========
             ituTextSetFontSize(Slf_SymbolText1, 60);
@@ -2820,7 +2796,7 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
             // ============================ 上下箭頭 ============================================
             if (menu->focus) {
                 int arrow_pos_x = 0;
-                arrow_pos_x = 45 + (menu->title_id - 1) * 123;
+                arrow_pos_x     = 45 + (menu->title_id - 1) * 123;
 
                 ituWidgetSetPosition(IncArrow_icon_container, arrow_pos_x, 124);  // 顯示上箭頭
                 ituWidgetSetPosition(DecArrow_icon_container, arrow_pos_x, 222);  // 顯示下箭頭
@@ -2831,30 +2807,33 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 
             char option_text[300] = "TT";
 
-            if (menu->title_id == 1) {         // hour
+            if (menu->title_id == 1) {       // hour
                 sprintf(option_text, "%02d", menu->number_value);
-            } else if (menu->title_id == 2) {  // minute
+            }
+            else if (menu->title_id == 2) {  // minute
                 sprintf(option_text, "%02d", menu->number_value);
             }
 
-            add_time_option((uint32_t*)&option_idx, (ITUWidget**)&card_arr[option_idx], (ITUWidget*)Slf_Cards_Background, option_text, &pos_y, menu->focus);
+            add_time_option((uint32_t *)&option_idx, (ITUWidget **)&card_arr[option_idx], (ITUWidget *)Slf_Cards_Background, option_text, &pos_y, menu->focus);
         }
 
         if (strcmp(menu->title, "Restore default") == 0) {
-            set_card_item_color((ITUContainer *)card_arr[option_idx - 1], (ITUColor){ 255, 255, 0, 0 });
+            set_card_item_color((ITUContainer *)card_arr[option_idx - 1], (ITUColor){255, 255, 0, 0});
         }
 
         if (menu->focus) {
             set_card_background_alpha((ITUContainer *)card_arr[option_idx - 1], FOCUSED_CARD_ALPHA);
-        } else {
+        }
+        else {
             if ((menu->type == MENU_GROUP && menu->root == 0) && menu->isExpanded) {
                 set_card_background_alpha((ITUContainer *)card_arr[option_idx - 1], 0);
-            } else {
+            }
+            else {
                 set_card_background_alpha((ITUContainer *)card_arr[option_idx - 1], DEFAULT_CARD_ALPHA);
             }
         }
 
-        if (menu->type == CONFIRM_OPTION){  // "E-Shift Adjustment 畫面 Confirm Always Focus 因為 按L2或 L1+L3就可以離開" 
+        if (menu->type == CONFIRM_OPTION) {  // "E-Shift Adjustment 畫面 Confirm Always Focus 因為 按L2或 L1+L3就可以離開"
             if (strcmp(menu->parent->title, "E-Shift Adjustments") == 0) {
                 if (menu->parent->number_value == 0xEA3) {
                     set_card_background_alpha((ITUContainer *)card_arr[option_idx - 1], FOCUSED_CARD_ALPHA);
@@ -2866,7 +2845,6 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
         // xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
         if (menu->type == MENU_GROUP && menu->isExpanded) {
-
             RefreshCardsByMenuItem(menu->child);
         }
         menu = menu->next;
@@ -2874,14 +2852,13 @@ void RefreshCardsByMenuItem(MenuItem *menu) {
 }
 // ---------------------------------------------------------------------------------------------
 
-void adjustBodyPosY_by_focus_index_posY(MenuItem *menu, uint32_t focus_idx){
-
+void adjustBodyPosY_by_focus_index_posY(MenuItem *menu, uint32_t focus_idx) {
     if (menu != NULL) {
         int view_height = Slf_Cards_Container->widget.rect.height;
         int focus_y     = card_arr[focus_idx]->widget.rect.y + card_arr[focus_idx]->widget.rect.height;
 
-        int body_height = Slf_Cards_Background->icon.widget.rect.height;
-        int *body_y     = &Slf_Cards_Background->icon.widget.rect.y;
+        int  body_height = Slf_Cards_Background->icon.widget.rect.height;
+        int *body_y      = &Slf_Cards_Background->icon.widget.rect.y;
 
         if (body_height > view_height) {  // 需要調整 body_y
 
@@ -2892,38 +2869,38 @@ void adjustBodyPosY_by_focus_index_posY(MenuItem *menu, uint32_t focus_idx){
                 if (*body_y < -max_scroll_pos) {
                     *body_y = -max_scroll_pos;
                 }
-            } else {
+            }
+            else {
                 *body_y = 0;
             }
 
-            //xxxxxxxxxxxxxxxxxxxxxxxxxx ScrollBar xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-            int track_height = Slf_ScrollBar_Track_Background->icon.widget.rect.height;
+            // xxxxxxxxxxxxxxxxxxxxxxxxxx ScrollBar xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+            int  track_height = Slf_ScrollBar_Track_Background->icon.widget.rect.height;
             int *thumb_height = &Slf_ScrollBar_Thumb_Background->icon.widget.rect.height;
-            int *thumb_y = &Slf_ScrollBar_Thumb_Background->icon.widget.rect.y;
+            int *thumb_y      = &Slf_ScrollBar_Thumb_Background->icon.widget.rect.y;
 
             *thumb_height = (track_height * view_height) / body_height;
-            *thumb_y = (-(*body_y) * (track_height - (*thumb_height))) / max_scroll_pos;
+            *thumb_y      = (-(*body_y) * (track_height - (*thumb_height))) / max_scroll_pos;
 
             ituWidgetSetVisible(Slf_ScrollBar_Track_Background, true);
-            //xxxxxxxxxxxxxxxxxxxxxxxxxx ScrollBar xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-
-        } else {
-            //xxxxxxxxxxxxxxxxxx ScrollBar xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+            // xxxxxxxxxxxxxxxxxxxxxxxxxx ScrollBar xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+        }
+        else {
+            // xxxxxxxxxxxxxxxxxx ScrollBar xxxxxxxxxxxxxxxxxxxxxxxxxxxx
             ituWidgetSetVisible(Slf_ScrollBar_Track_Background, false);
-            //xxxxxxxxxxxxxxxxxx ScrollBar xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+            // xxxxxxxxxxxxxxxxxx ScrollBar xxxxxxxxxxxxxxxxxxxxxxxxxxxx
             *body_y = 0;
         }
 
-        //printf("body_y:%d, body_height:%d, view_height:%d, ((view_height * 3) / 4):%d , focus_y: %d\n", *body_y, body_height, view_height, ((view_height * 3) / 4), focus_y);
+        // printf("body_y:%d, body_height:%d, view_height:%d, ((view_height * 3) / 4):%d , focus_y: %d\n", *body_y, body_height, view_height, ((view_height * 3) / 4), focus_y);
     }
 }
 
-void RefreshNewFocusIndex(uint8_t new_focus_idx){
-
+void RefreshNewFocusIndex(uint8_t new_focus_idx) {
     focus_idx = new_focus_idx;
 
     options_num = RefreshMenuIndex(menu);
-    //printf("options_num: %d\n", options_num);
+    // printf("options_num: %d\n", options_num);
 
     setFocusToMenuItemByIndex(menu, focus_idx);
 
@@ -2932,61 +2909,56 @@ void RefreshNewFocusIndex(uint8_t new_focus_idx){
     adjustBodyPosY_by_focus_index_posY(menu, focus_idx);
 }
 
-void EnterNextMenu(MenuItem *next_menu){
-
+void EnterNextMenu(MenuItem *next_menu) {
     // 暫存目前的選單 & 索引
-    return_menu = menu;
+    return_menu    = menu;
     menu->retIndex = focus_idx;
 
     // 全域 menu 指向 新選單
-    menu = next_menu;
+    menu          = next_menu;
     menu->retMenu = return_menu;
 }
 
-void ReturnPreviousMenu(){
-
+void ReturnPreviousMenu() {
     return_menu = menu->retMenu;
 
     // 釋放目前的選單
     destroyMenuItem(menu);
 
     // 全域 menu 指向 上一層選單
-    menu = return_menu;
+    menu      = return_menu;
     focus_idx = menu->retIndex;
 }
 
-void Slf_MENU_EXIT(){
+void Slf_MENU_EXIT() {
     slf_ui_visible = false;
     Slf_ui_hide();
     if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_MENU_EXIT, NULL);
-
 }
 
-void Slf_MENU_RETURN(){
-
+void Slf_MENU_RETURN() {
     MenuItem *focus_item;
     ReturnPreviousMenu();
     RefreshNewFocusIndex(focus_idx);
     focus_item = getMenuItemByIndex(menu, focus_idx);
 }
 
-uint32_t get_output_value_from_boxes(MenuItem *focus_item, uint8_t value_box_amount){
-
+uint32_t get_output_value_from_boxes(MenuItem *focus_item, uint8_t value_box_amount) {
     uint32_t output_value = 0;
 
     if (value_box_amount == 4) {
-        output_value = (1000 * focus_item->parent->child->number_value) 
-                     + (100 * focus_item->parent->child->next->number_value) 
-                     + (10 * focus_item->parent->child->next->next->number_value) 
+        output_value = (1000 * focus_item->parent->child->number_value)
+                     + (100 * focus_item->parent->child->next->number_value)
+                     + (10 * focus_item->parent->child->next->next->number_value)
                      + (1 * focus_item->parent->child->next->next->next->number_value);
     }
     else if (value_box_amount == 3) {
-        output_value = (100 * focus_item->parent->child->number_value) 
-                     + (10 * focus_item->parent->child->next->number_value) 
+        output_value = (100 * focus_item->parent->child->number_value)
+                     + (10 * focus_item->parent->child->next->number_value)
                      + (1 * focus_item->parent->child->next->next->number_value);
     }
     else if (value_box_amount == 2) {
-        output_value = (10 * focus_item->parent->child->number_value) 
+        output_value = (10 * focus_item->parent->child->number_value)
                      + (1 * focus_item->parent->child->next->number_value);
     }
     else if (value_box_amount == 1) {
@@ -2996,8 +2968,7 @@ uint32_t get_output_value_from_boxes(MenuItem *focus_item, uint8_t value_box_amo
     return output_value;
 }
 
-void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
-
+void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action) {
     if (!focus_item) return;
 
     bool execute_default = false;
@@ -3014,9 +2985,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     if (strcmp(menu->title, "Settings") == 0) {
-
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_EXIT();
             return;
@@ -3032,15 +3004,15 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 printMenu(menu, 0);
                 return;
             }
-            #pragma region Bike_light
+#pragma region Bike_light
             else if (strcmp(focus_item->title, "Bike light") == 0) {
                 EnterNextMenu(create_bike_light_menu());
                 RefreshNewFocusIndex(1);
                 return;
             }
-            #pragma endregion
+#pragma endregion
 
-            #pragma region Riding
+#pragma region Riding
             else if (strcmp(focus_item->title, "Trip data") == 0) {
                 EnterNextMenu(create_trip_menu());
                 RefreshNewFocusIndex(1);
@@ -3061,23 +3033,23 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 RefreshNewFocusIndex(1);
                 return;
             }
-            #pragma endregion
+#pragma endregion
 
-            #pragma region ELock
+#pragma region ELock
             else if (strcmp(focus_item->title, "Lock My eBike") == 0) {
                 EnterNextMenu(create_fewOptions_menu(focus_item->title, focus_item->title_id, 2));
                 RefreshNewFocusIndex(1);
                 return;
             }
             else if (strcmp(focus_item->title, "E-Lock Settings") == 0) {
-                storeCurrentElockSettingsToBuffer();        // 進入 E-Lock Settings 選單先把設定前的參數暫存
+                storeCurrentElockSettingsToBuffer();  // 進入 E-Lock Settings 選單先把設定前的參數暫存
                 EnterNextMenu(create_elockSettings_menu());
                 RefreshNewFocusIndex(1);
                 return;
             }
-            #pragma endregion
+#pragma endregion
 
-            #pragma region Screen_layout
+#pragma region Screen_layout
             else if (strcmp(focus_item->title, "Add screen") == 0) {
                 EnterNextMenu(create_add_screen_menu());
                 RefreshNewFocusIndex(1);
@@ -3094,12 +3066,12 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 RefreshNewFocusIndex(1);
                 return;
             }
-            #pragma endregion
+#pragma endregion
 
-            #pragma region Accessories
+#pragma region Accessories
             else if (strcmp(focus_item->title, "Add accessories") == 0) {
                 EnterNextMenu(create_mostOptions_menu(focus_item->title, focus_item->title_id, 0));
-                menu->number_value = 0x4CA1; // 0x4CA1 選擇Scan類型
+                menu->number_value   = 0x4CA1;  // 0x4CA1 選擇Scan類型
                 options_select_index = 0;
                 RefreshNewFocusIndex(1);
                 return;
@@ -3124,20 +3096,21 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 RefreshNewFocusIndex(1);
                 return;
             }
-            #pragma endregion
+#pragma endregion
 
-            #pragma region System
+#pragma region System
             else if (strcmp(focus_item->title, "ANT+ Broadcast") == 0) {
                 EnterNextMenu(create_fewOptions_menu(focus_item->title, focus_item->title_id, 2));
 
                 // ===================== get ant_broadcast =============================
                 uint8_t ant_broadcast = 0;
-                SLF_EVENT_HANDLER(SLF_EVT_GET_ANT_BROADCAST, (void*)&ant_broadcast);
+                SLF_EVENT_HANDLER(SLF_EVT_GET_ANT_BROADCAST, (void *)&ant_broadcast);
                 // ===================== get ant_broadcast =============================
 
                 if (ant_broadcast == false) {
                     RefreshNewFocusIndex(2);
-                } else if (ant_broadcast == true) {
+                }
+                else if (ant_broadcast == true) {
                     RefreshNewFocusIndex(1);
                 }
                 return;
@@ -3155,9 +3128,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (strcmp(focus_item->title, "Unit") == 0) {
                 EnterNextMenu(create_fewOptions_menu(focus_item->title, focus_item->title_id, 2));
-                if (sys_unit == 0) {         // Metric
+                if (sys_unit == 0) {       // Metric
                     RefreshNewFocusIndex(1);
-                } else if (sys_unit == 1) {  // Imperial
+                }
+                else if (sys_unit == 1) {  // Imperial
                     RefreshNewFocusIndex(2);
                 }
                 return;
@@ -3166,9 +3140,9 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 EnterNextMenu(create_fewOptions_menu(focus_item->title, focus_item->title_id, 2));
                 RefreshNewFocusIndex(1);
             }
-            #pragma endregion
+#pragma endregion
 
-            #pragma region EBike_details
+#pragma region EBike_details
             else if (strcmp(focus_item->title, "Bike details") == 0) {
                 EnterNextMenu(create_bike_menu());
                 RefreshNewFocusIndex(1);
@@ -3179,22 +3153,23 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 RefreshNewFocusIndex(1);
                 return;
             }
-            #pragma endregion
+#pragma endregion
         }
-
     }
 
-    #pragma region Bike_light
+#pragma region Bike_light
     else if (strcmp(menu->title, "Bike light") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
             if (strcmp(focus_item->title, "Return") == 0) {
-                Slf_MENU_RETURN(); 
+                Slf_MENU_RETURN();
                 return;
             }
             else if (strcmp(focus_item->title, "Front light") == 0) {
@@ -3203,19 +3178,21 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
         }
     }
-    #pragma endregion
+#pragma endregion
 
 #pragma region Riding
     else if (strcmp(menu->title, "Trip data") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
             if (strcmp(focus_item->title, "Return") == 0) {
-                Slf_MENU_RETURN(); 
+                Slf_MENU_RETURN();
                 return;
             }
             else if (strcmp(focus_item->title, "Reset Trip distance") == 0) {
@@ -3227,8 +3204,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (strcmp(menu->title, "Reset Trip distance") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
@@ -3243,59 +3222,65 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (strcmp(menu->title, "Brightness") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
-            if (strcmp(focus_item->title, "Return") == 0) { 
+            if (strcmp(focus_item->title, "Return") == 0) {
                 Slf_MENU_RETURN();
                 return;
             }
             else if (strcmp(focus_item->title, "Brightness Mode") == 0) {
                 uint8_t brightnessMode = 0;
-                SLF_EVENT_HANDLER(SLF_EVT_GET_BRIGHTNESS_MODE, (void*)&brightnessMode);
+                SLF_EVENT_HANDLER(SLF_EVT_GET_BRIGHTNESS_MODE, (void *)&brightnessMode);
                 EnterNextMenu(create_mostOptions_menu(focus_item->title, focus_item->title_id, brightnessMode));
                 RefreshNewFocusIndex(1);
                 return;
             }
-            else if (strcmp(focus_item->title, "Day Brightness") == 0) { 
+            else if (strcmp(focus_item->title, "Day Brightness") == 0) {
                 EnterNextMenu(create_numOptions_menu(focus_item->title, focus_item->title_id, 1, dayMode_value));
                 RefreshNewFocusIndex(1);
                 return;
             }
-            else if (strcmp(focus_item->title, "Night Brightness") == 0) { 
+            else if (strcmp(focus_item->title, "Night Brightness") == 0) {
                 EnterNextMenu(create_numOptions_menu(focus_item->title, focus_item->title_id, 1, nightMode_value));
                 RefreshNewFocusIndex(1);
                 return;
             }
-
         }
     }
 
     else if (strcmp(menu->title, "Brightness Mode") == 0) {
         if (focus_item->type == MOST_OPTIONS) {
-
             uint8_t is_remote2_exist = 0;
-            SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE2_EXIST, (void*)&is_remote2_exist);
+            SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE2_EXIST, (void *)&is_remote2_exist);
             uint8_t opt_base = 2;
-            if      (is_remote2_exist == 1) opt_base = 1;  // 有Auto(0x1), Day(0x2), Night(0x3)選項
-            else if (is_remote2_exist == 0) opt_base = 2;  // 只有 Day(0x2), Night(0x3)選項
+            if (is_remote2_exist == 1)
+                opt_base = 1;  // 有Auto(0x1), Day(0x2), Night(0x3)選項
+            else if (is_remote2_exist == 0)
+                opt_base = 2;  // 只有 Day(0x2), Night(0x3)選項
 
             if (action == Focus_Previous) {
                 uint8_t select_brightnessMode_idx = menu->number_value;
-                if (select_brightnessMode_idx < 3) select_brightnessMode_idx++;
-                else                               select_brightnessMode_idx = opt_base; // cycle
+                if (select_brightnessMode_idx < 3)
+                    select_brightnessMode_idx++;
+                else
+                    select_brightnessMode_idx = opt_base;  // cycle
                 menu->number_value = select_brightnessMode_idx;
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
             else if (action == Focus_Next) {
                 uint8_t select_brightnessMode_idx = menu->number_value;
-                if (select_brightnessMode_idx > opt_base)  select_brightnessMode_idx--;
-                else                                       select_brightnessMode_idx = 3; // cycle
+                if (select_brightnessMode_idx > opt_base)
+                    select_brightnessMode_idx--;
+                else
+                    select_brightnessMode_idx = 3;  // cycle
                 menu->number_value = select_brightnessMode_idx;
                 RefreshNewFocusIndex(focus_idx);
                 return;
@@ -3325,14 +3310,18 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     else if (strcmp(menu->title, "Day Brightness") == 0) {
         if (focus_item->type == NUMBER_OPTIONS) {
             if (action == Focus_Previous) {
-                if (focus_item->number_value < 10)  focus_item->number_value++;
-                else                                focus_item->number_value  = 1; // cycle
+                if (focus_item->number_value < 10)
+                    focus_item->number_value++;
+                else
+                    focus_item->number_value = 1;  // cycle
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
             else if (action == Focus_Next) {
-                if (focus_item->number_value > 1)   focus_item->number_value--;
-                else                                focus_item->number_value = 10; // cycle
+                if (focus_item->number_value > 1)
+                    focus_item->number_value--;
+                else
+                    focus_item->number_value = 10;  // cycle
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
@@ -3352,7 +3341,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (action == Focus_OnEnter) {
                 uint32_t output_value = focus_item->parent->child->number_value;
-                dayMode_value = (uint8_t)output_value;
+                dayMode_value         = (uint8_t)output_value;
                 SLF_EVENT_HANDLER(SLF_EVT_SET_BacklightDayMode_TO_SG, NULL);
                 Slf_MENU_RETURN();
             }
@@ -3362,14 +3351,18 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     else if (strcmp(menu->title, "Night Brightness") == 0) {
         if (focus_item->type == NUMBER_OPTIONS) {
             if (action == Focus_Previous) {
-                if (focus_item->number_value < 10)  focus_item->number_value++;
-                else                                focus_item->number_value  = 1; // cycle
+                if (focus_item->number_value < 10)
+                    focus_item->number_value++;
+                else
+                    focus_item->number_value = 1;  // cycle
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
             else if (action == Focus_Next) {
-                if (focus_item->number_value > 1)   focus_item->number_value--;
-                else                                focus_item->number_value = 10; // cycle
+                if (focus_item->number_value > 1)
+                    focus_item->number_value--;
+                else
+                    focus_item->number_value = 10;  // cycle
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
@@ -3389,7 +3382,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (action == Focus_OnEnter) {
                 uint32_t output_value = focus_item->parent->child->number_value;
-                nightMode_value = (uint8_t)output_value;
+                nightMode_value       = (uint8_t)output_value;
                 SLF_EVENT_HANDLER(SLF_EVT_SET_BacklightNightMode_TO_SG, NULL);
                 Slf_MENU_RETURN();
             }
@@ -3397,8 +3390,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (strcmp(menu->title, "E-Shift") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
@@ -3410,7 +3405,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (strcmp(focus_item->title, "E-Shift Adjustments") == 0) {
                 EnterNextMenu(create_fewOptions_menu(focus_item->title, focus_item->title_id, 2));
-                menu->number_value = 0xEA1; // 確認是否要開始校正
+                menu->number_value = 0xEA1;  // 確認是否要開始校正
                 RefreshNewFocusIndex(1);
                 return;
             }
@@ -3418,10 +3413,11 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (strcmp(menu->title, "E-Shift Adjustments") == 0) {
-
         if (menu->number_value == 0xEA1) {
-            if      (action == Focus_Previous) execute_default = true;
-            else if (action == Focus_Next)     execute_default = true;
+            if (action == Focus_Previous)
+                execute_default = true;
+            else if (action == Focus_Next)
+                execute_default = true;
             else if (action == Focus_Return) {
                 Slf_MENU_RETURN();
                 return;
@@ -3429,9 +3425,9 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             else if (action == Focus_OnEnter) {
                 if (strcmp(focus_item->title, "Yes") == 0) {
                     // ui_status  0x7 => 0x10 (Eshift Calibrating)
-                    SLF_EVENT_HANDLER(SLF_EVT_SET_UI_STATUS_ESHIFT_CAL, NULL); // 告訴SG HMI已經進入 ui_status = 0x10 (E-Shift Calicration)
-                    
-                    return_delay_cnt = 295;   // 295 = 5 sec
+                    SLF_EVENT_HANDLER(SLF_EVT_SET_UI_STATUS_ESHIFT_CAL, NULL);  // 告訴SG HMI已經進入 ui_status = 0x10 (E-Shift Calicration)
+
+                    return_delay_cnt = 295;                                     // 295 = 5 sec
                     return;
                 }
                 else if (strcmp(focus_item->title, "No") == 0) {
@@ -3442,13 +3438,16 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
         }
 
         if (menu->number_value == 0xEA2) {
-            if      (action == Focus_Previous) execute_default = true;
-            else if (action == Focus_Next)     execute_default = true;
+            if (action == Focus_Previous)
+                execute_default = true;
+            else if (action == Focus_Next)
+                execute_default = true;
             else if (action == Focus_Return) {
                 if (menu->retMenu->number_value == 0xEA1) {
                     Slf_MENU_RETURN();
                     Slf_MENU_RETURN();
-                } else if (menu->retMenu->number_value == 0xEA3) {
+                }
+                else if (menu->retMenu->number_value == 0xEA3) {
                     Slf_MENU_RETURN();
                     Slf_MENU_RETURN();
                     Slf_MENU_RETURN();
@@ -3460,7 +3459,8 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     if (menu->retMenu->number_value == 0xEA1) {
                         Slf_MENU_RETURN();
                         Slf_MENU_RETURN();
-                    } else if (menu->retMenu->number_value == 0xEA3) {
+                    }
+                    else if (menu->retMenu->number_value == 0xEA3) {
                         Slf_MENU_RETURN();
                         Slf_MENU_RETURN();
                         Slf_MENU_RETURN();
@@ -3473,8 +3473,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
         if (menu->number_value == 0xEA3) {
             uint8_t exit_eshift_cal = 0;
 
-            if      (action == Focus_Previous) return;
-            else if (action == Focus_Next)     return;
+            if (action == Focus_Previous)
+                return;
+            else if (action == Focus_Next)
+                return;
             else if (action == Focus_Return) {
                 exit_eshift_cal = 1;
             }
@@ -3483,7 +3485,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             if (exit_eshift_cal) {
                 // ui_status  0x10 => 0x7 (Menu)
-                SLF_EVENT_HANDLER(SLF_EVT_SET_UI_STATUS_MENU, NULL); // 告訴SG HMI已經進入 ui_status = 0x7 (Menu)
+                SLF_EVENT_HANDLER(SLF_EVT_SET_UI_STATUS_MENU, NULL);  // 告訴SG HMI已經進入 ui_status = 0x7 (Menu)
                 Slf_MENU_RETURN();
                 Slf_MENU_RETURN();
                 Slf_MENU_RETURN();
@@ -3493,8 +3495,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (strcmp(menu->title, "Radar") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
@@ -3522,24 +3526,28 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
 #pragma region ELock
     else if (strcmp(menu->title, "Lock My eBike") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
             if (strcmp(focus_item->title, "Yes") == 0) {
-                SLF_EVENT_HANDLER(SLF_EVT_SEND_ELOCK_LOCK_NOW_TO_SG, NULL); // 告訴SG馬上上鎖
-                return_delay_cnt = 41;   // 41 = 0.7s,
+                SLF_EVENT_HANDLER(SLF_EVT_SEND_ELOCK_LOCK_NOW_TO_SG, NULL);  // 告訴SG馬上上鎖
+                return_delay_cnt = 41;                                       // 41 = 0.7s,
             }
             Slf_MENU_RETURN();
             return;
         }
     }
     else if (strcmp(menu->title, "E-Lock Settings") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             slf_send_eLock_setting_protobuf_to_sg20();
             Slf_MENU_RETURN();
@@ -3559,7 +3567,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (strcmp(focus_item->title, "Auto Lock") == 0) {
                 EnterNextMenu(create_fewOptions_menu(focus_item->title, focus_item->title_id, 1));
-                menu->number_value = 0xAF8; // MENU選單 -> Auto Lock 功能描述頁面
+                menu->number_value = 0xAF8;  // MENU選單 -> Auto Lock 功能描述頁面
                 RefreshNewFocusIndex(1);
                 return;
             }
@@ -3573,19 +3581,22 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
-
         }
     }
     else if (strcmp(menu->title, "Power Lock") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
-            if (strcmp(focus_item->title, "Yes") == 0) sys_power_lock = 1;
-            else                                       sys_power_lock = 0;
+            if (strcmp(focus_item->title, "Yes") == 0)
+                sys_power_lock = 1;
+            else
+                sys_power_lock = 0;
             Slf_MENU_RETURN();
             return;
         }
@@ -3606,8 +3617,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
         }
         else if (menu->number_value == 0xAF9) {  // MENU選單 -> Auto Lock "選擇秒數" or "關閉功能"
-            if      (action == Focus_Previous) execute_default = true;
-            else if (action == Focus_Next)     execute_default = true;
+            if (action == Focus_Previous)
+                execute_default = true;
+            else if (action == Focus_Next)
+                execute_default = true;
             else if (action == Focus_Return) {
                 Slf_MENU_RETURN();
                 return;
@@ -3615,8 +3628,8 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             else if (action == Focus_OnEnter) {
                 if (focus_item->type == FEW_OPTIONS) {
                     sys_auto_lock = focus_item->title_id - 1;
-                    Slf_MENU_RETURN(); // 回上一層 (1/2)次
-                    Slf_MENU_RETURN(); // 回上一層 (2/2)次
+                    Slf_MENU_RETURN();  // 回上一層 (1/2)次
+                    Slf_MENU_RETURN();  // 回上一層 (2/2)次
                 }
                 return;
             }
@@ -3630,8 +3643,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
     else if (strcmp(menu->title, "Enter Code") == 0) {
         if (focus_item->type == PINCODE_OPTIONS) {
-            if      (action == Focus_Previous) execute_numbers = true;
-            else if (action == Focus_Next)     execute_numbers = true;
+            if (action == Focus_Previous)
+                execute_numbers = true;
+            else if (action == Focus_Next)
+                execute_numbers = true;
             else if (action == Focus_Return) {
                 if (focus_item->index > 1) {
                     action          = Focus_Previous;
@@ -3648,9 +3663,9 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 action          = Focus_Previous;
                 execute_default = true;
             }
-            else if (action == Focus_OnEnter) {  // 按下 Confirm  輸出 PIN Code
-                uint8_t options_amount   = RefreshMenuIndex(focus_item->parent) - 1; // 確認有幾個選項
-                uint8_t value_box_amount = options_amount - 1;                       // -1 扣除 [Confirm Option]
+            else if (action == Focus_OnEnter) {                                       // 按下 Confirm  輸出 PIN Code
+                uint8_t options_amount   = RefreshMenuIndex(focus_item->parent) - 1;  // 確認有幾個選項
+                uint8_t value_box_amount = options_amount - 1;                        // -1 扣除 [Confirm Option]
 
                 uint32_t output_value = get_output_value_from_boxes(focus_item, value_box_amount);
 
@@ -3664,8 +3679,8 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 pin_arr[2] = pin_code % 100 / 10;
                 pin_arr[3] = pin_code % 10;
 
-                SLF_EVENT_HANDLER(SLF_EVT_SEND_ELOCK_ENTERED_PASSWORD_TO_SG, (void*)pin_arr);
-                return_delay_cnt = 41;   // 41 = 0.7s,
+                SLF_EVENT_HANDLER(SLF_EVT_SEND_ELOCK_ENTERED_PASSWORD_TO_SG, (void *)pin_arr);
+                return_delay_cnt = 41;  // 41 = 0.7s,
                 return;
             }
         }
@@ -3674,8 +3689,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
 #pragma region Screen_layout
     else if (strcmp(menu->title, "Add screen") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             ReturnPreviousMenu();
             refresh_Menu_DataScreen(menu);  // Data Screen 有新增或減少需要重新建立menu結構
@@ -3684,21 +3701,24 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
         }
         else if (action == Focus_OnEnter) {
             if (strcmp(focus_item->title, "Return") == 0) {
-                 ReturnPreviousMenu();
-                 refresh_Menu_DataScreen(menu);  // Data Screen 有新增或減少需要重新建立menu結構
-                 RefreshNewFocusIndex(focus_idx);
+                ReturnPreviousMenu();
+                refresh_Menu_DataScreen(menu);  // Data Screen 有新增或減少需要重新建立menu結構
+                RefreshNewFocusIndex(focus_idx);
                 return;
             }
             else if (strcmp(focus_item->title, "Screen ") == 0) {
-                uint8_t index = focus_item->title_id - 1;
+                uint8_t index      = focus_item->title_id - 1;
                 uint8_t enable_num = 0;
 
                 // 先確認目前有幾個 datascreen是 enable 狀態
-                for (int i = 0; i < DATA_SCREENS_NUM_MAX; i++)  if (data_screens[i].enable == true) enable_num++;
+                for (int i = 0; i < DATA_SCREENS_NUM_MAX; i++)
+                    if (data_screens[i].enable == true) enable_num++;
 
                 // 確認至少還有一個 enable 否則不給關
-                if      (enable_num > 1)  data_screens[index].enable = (data_screens[index].enable == false) ? true : false;
-                else if (enable_num == 1) data_screens[index].enable = true;
+                if (enable_num > 1)
+                    data_screens[index].enable = (data_screens[index].enable == false) ? true : false;
+                else if (enable_num == 1)
+                    data_screens[index].enable = true;
 
                 RefreshNewFocusIndex(focus_idx);
                 return;
@@ -3706,8 +3726,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
         }
     }
     else if (strcmp(menu->title, "Edit screen") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
@@ -3721,24 +3743,26 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 uint8_t s_idx       = focus_item->parent->title_id - 1;
                 uint8_t visible_num = 0;
 
-                 // 先確認目前有幾個 enable 的 datascreen 裡面有幾個 visible 狀態
+                // 先確認目前有幾個 enable 的 datascreen 裡面有幾個 visible 狀態
                 for (int i = 0; i < DATA_SCREENS_NUM_MAX; i++)
                     if (data_screens[i].enable == true && data_screens[i].visible == true) visible_num++;
 
                 // 確認至少還有一個 visible 否則不給關
-                if      (visible_num > 1)   data_screens[s_idx].visible = (data_screens[s_idx].visible == false) ? true : false;
-                else if (visible_num == 1)  data_screens[s_idx].visible = true;
+                if (visible_num > 1)
+                    data_screens[s_idx].visible = (data_screens[s_idx].visible == false) ? true : false;
+                else if (visible_num == 1)
+                    data_screens[s_idx].visible = true;
 
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
             else if (strcmp(focus_item->title, "Style") == 0) {
                 uint8_t index = focus_item->parent->title_id - 1;
-                
+
                 data_screens[index].field_num = data_screens[index].field_num % FIELD_NUM_LIMIT;
                 data_screens[index].field_num++;
 
-                // 只要任一個 field設定成 前or後 TPMS 就強制設置成 2 Field TPMS 
+                // 只要任一個 field設定成 前or後 TPMS 就強制設置成 2 Field TPMS
                 if (data_screens[index].field_data[0] == FieldData_Strings[FD_FRONT_TPMS] || data_screens[index].field_data[0] == FieldData_Strings[FD_REAR_TPMS]) {
                     data_screens[index].field_num = 2;
                 }
@@ -3760,11 +3784,11 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 return;
             }
             else if (strcmp(focus_item->title, "Field ") == 0) {
-                uint8_t s_idx = focus_item->parent->title_id - 1; // sceen index
-                uint8_t f_idx = focus_item->title_id - 1;         // field index
+                uint8_t s_idx = focus_item->parent->title_id - 1;  // sceen index
+                uint8_t f_idx = focus_item->title_id - 1;          // field index
 
                 // 取得目前 Field Data 的種類索引 fd_idx
-                const char* fieldName = data_screens[s_idx].field_data[f_idx];
+                const char *fieldName = data_screens[s_idx].field_data[f_idx];
                 uint8_t     fd_idx    = getFieldIndex(fieldName);  // field data index
 
                 EnterNextMenu(create_mostOptions_menu(focus_item->title, focus_item->title_id, fd_idx));
@@ -3781,18 +3805,18 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     focus_item->parent->number_value--;
 
                     // 暫時跳過的 Field 類型
-                    if (focus_item->parent->number_value == FD_MAX_POWER)     focus_item->parent->number_value--;
-                    if (focus_item->parent->number_value == FD_HEART_RATE)    focus_item->parent->number_value--;
-                    if (focus_item->parent->number_value == FD_BATTERY_SUB)   focus_item->parent->number_value--;
-                    if (focus_item->parent->number_value == FD_BATTERY_MAIN)  focus_item->parent->number_value--;
-                    if (focus_item->parent->number_value == FD_AVG_POWER)     focus_item->parent->number_value--;
-                    if (focus_item->parent->number_value == FD_POWER)         focus_item->parent->number_value--;
+                    if (focus_item->parent->number_value == FD_MAX_POWER) focus_item->parent->number_value--;
+                    if (focus_item->parent->number_value == FD_HEART_RATE) focus_item->parent->number_value--;
+                    if (focus_item->parent->number_value == FD_BATTERY_SUB) focus_item->parent->number_value--;
+                    if (focus_item->parent->number_value == FD_BATTERY_MAIN) focus_item->parent->number_value--;
+                    if (focus_item->parent->number_value == FD_AVG_POWER) focus_item->parent->number_value--;
+                    if (focus_item->parent->number_value == FD_POWER) focus_item->parent->number_value--;
                     if (focus_item->parent->number_value == FD_PHONE_BATTERY) focus_item->parent->number_value--;
-                    if (focus_item->parent->number_value == FD_ELEVATION)     focus_item->parent->number_value--;
-                    if (focus_item->parent->number_value == FD_CALORIES)      focus_item->parent->number_value--;
-
-                } else {
-                    //focus_item->parent->number_value = FD_TOTAL_NUM - 1;  // cycle
+                    if (focus_item->parent->number_value == FD_ELEVATION) focus_item->parent->number_value--;
+                    if (focus_item->parent->number_value == FD_CALORIES) focus_item->parent->number_value--;
+                }
+                else {
+                    // focus_item->parent->number_value = FD_TOTAL_NUM - 1;  // cycle
                 }
 
                 RefreshNewFocusIndex(focus_idx);
@@ -3804,18 +3828,18 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     focus_item->parent->number_value++;
 
                     // 暫時跳過的 Field 類型
-                    if (focus_item->parent->number_value == FD_CALORIES)      focus_item->parent->number_value++;
-                    if (focus_item->parent->number_value == FD_ELEVATION)     focus_item->parent->number_value++;
+                    if (focus_item->parent->number_value == FD_CALORIES) focus_item->parent->number_value++;
+                    if (focus_item->parent->number_value == FD_ELEVATION) focus_item->parent->number_value++;
                     if (focus_item->parent->number_value == FD_PHONE_BATTERY) focus_item->parent->number_value++;
-                    if (focus_item->parent->number_value == FD_POWER)         focus_item->parent->number_value++;
-                    if (focus_item->parent->number_value == FD_AVG_POWER)     focus_item->parent->number_value++;
-                    if (focus_item->parent->number_value == FD_BATTERY_MAIN)  focus_item->parent->number_value++;
-                    if (focus_item->parent->number_value == FD_BATTERY_SUB)   focus_item->parent->number_value++;
-                    if (focus_item->parent->number_value == FD_HEART_RATE)    focus_item->parent->number_value++;
-                    if (focus_item->parent->number_value == FD_MAX_POWER)     focus_item->parent->number_value++;
-
-                } else {
-                    //focus_item->parent->number_value = 0;  // cycle
+                    if (focus_item->parent->number_value == FD_POWER) focus_item->parent->number_value++;
+                    if (focus_item->parent->number_value == FD_AVG_POWER) focus_item->parent->number_value++;
+                    if (focus_item->parent->number_value == FD_BATTERY_MAIN) focus_item->parent->number_value++;
+                    if (focus_item->parent->number_value == FD_BATTERY_SUB) focus_item->parent->number_value++;
+                    if (focus_item->parent->number_value == FD_HEART_RATE) focus_item->parent->number_value++;
+                    if (focus_item->parent->number_value == FD_MAX_POWER) focus_item->parent->number_value++;
+                }
+                else {
+                    // focus_item->parent->number_value = 0;  // cycle
                 }
 
                 RefreshNewFocusIndex(focus_idx);
@@ -3831,13 +3855,13 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
         }
         else if (focus_item->type == CONFIRM_OPTION) {
-            if (action == Focus_Return) { 
+            if (action == Focus_Return) {
                 action          = Focus_Previous;
                 execute_default = true;
             }
             else if (action == Focus_OnEnter) {
-                uint8_t s_idx = focus_item->parent->retMenu->title_id - 1; // sceen index
-                uint8_t f_idx = focus_item->parent->title_id - 1;          // field index
+                uint8_t s_idx = focus_item->parent->retMenu->title_id - 1;  // sceen index
+                uint8_t f_idx = focus_item->parent->title_id - 1;           // field index
 
                 uint8_t fd_idx = focus_item->parent->number_value;
 
@@ -3845,7 +3869,6 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
                 // 當其中一個不是 TPMS 另外一個也要自動切換成一般 Field
                 if (data_screens[s_idx].field_data[f_idx] != FieldData_Strings[FD_FRONT_TPMS] || data_screens[s_idx].field_data[f_idx] != FieldData_Strings[FD_REAR_TPMS]) {
-
                     if (data_screens[s_idx].field_data[0] == FieldData_Strings[FD_FRONT_TPMS] || data_screens[s_idx].field_data[0] == FieldData_Strings[FD_REAR_TPMS]) {
                         data_screens[s_idx].field_data[0] = FieldData_Strings[fd_idx];
                     }
@@ -3860,22 +3883,22 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     }
                 }
 
-                // 只要任一個 field設定成 前or後 TPMS 就強制設置成 2 Field TPMS 
+                // 只要任一個 field設定成 前or後 TPMS 就強制設置成 2 Field TPMS
                 if (fd_idx == FD_FRONT_TPMS || fd_idx == FD_REAR_TPMS) {
-                    data_screens[s_idx].field_num = 2;
+                    data_screens[s_idx].field_num     = 2;
                     data_screens[s_idx].field_data[0] = FieldData_Strings[FD_FRONT_TPMS];
                     data_screens[s_idx].field_data[1] = FieldData_Strings[FD_REAR_TPMS];
 
                     data_screens[s_idx].field_data[2] = FieldData_Strings[FD_SPEED];
                     data_screens[s_idx].field_data[3] = FieldData_Strings[FD_SPEED];
 
-                    MenuItem* new_retMenu = create_edit_screen_menu(s_idx + 1, data_screens[s_idx]);
+                    MenuItem *new_retMenu = create_edit_screen_menu(s_idx + 1, data_screens[s_idx]);
 
                     new_retMenu->retIndex = menu->retMenu->retIndex;
                     if (new_retMenu->retIndex > 5) {
                         new_retMenu->retIndex = 5;
                     }
-                    new_retMenu->retMenu  = menu->retMenu->retMenu;
+                    new_retMenu->retMenu = menu->retMenu->retMenu;
 
                     free(menu->retMenu);
                     menu->retMenu = new_retMenu;
@@ -3883,22 +3906,22 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
                 // 只要任一個 field設定成 Navigation 就強制設置成 1 Field
                 if (fd_idx == FD_NAVIGATION) {
-                    data_screens[s_idx].field_num = 1;
+                    data_screens[s_idx].field_num     = 1;
                     data_screens[s_idx].field_data[0] = FieldData_Strings[FD_NAVIGATION];
 
                     data_screens[s_idx].field_data[1] = FieldData_Strings[FD_SPEED];
                     data_screens[s_idx].field_data[2] = FieldData_Strings[FD_SPEED];
                     data_screens[s_idx].field_data[3] = FieldData_Strings[FD_SPEED];
 
-                    MenuItem* new_retMenu = create_edit_screen_menu(s_idx + 1, data_screens[s_idx]);
-                    
+                    MenuItem *new_retMenu = create_edit_screen_menu(s_idx + 1, data_screens[s_idx]);
+
                     new_retMenu->retIndex = menu->retMenu->retIndex;
                     // Field 數強制設1後,上一頁card 數量固定變4, 避免重刷上一頁後focus到不存在的card index (Ex: 5,6,7) 強制 focus inedex => 4
                     if (new_retMenu->retIndex > 4) {
                         new_retMenu->retIndex = 4;
                     }
-                    new_retMenu->retMenu  = menu->retMenu->retMenu;
-                    
+                    new_retMenu->retMenu = menu->retMenu->retMenu;
+
                     free(menu->retMenu);
                     menu->retMenu = new_retMenu;
                 }
@@ -3909,8 +3932,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
         }
     }
     else if (strcmp(menu->title, "Restore default ") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
@@ -3920,7 +3945,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 Default_DataScreens();
             }
             ReturnPreviousMenu();
-            refresh_Menu_DataScreen(menu);  // Data Screen 有新增或減少需要重新建立menu結構
+            refresh_Menu_DataScreen(menu);                                     // Data Screen 有新增或減少需要重新建立menu結構
             RefreshMenuIndex(menu);                                            // 重整 Menu Index
             focus_idx = get_MenuItemByTitle(menu, "Restore default ")->index;  // 取得選項 Menu 結構改變後新的index
             RefreshNewFocusIndex(focus_idx);
@@ -3930,7 +3955,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 #pragma endregion
 
 #pragma region Accessories
-    else if (menu->number_value == 0x4CDE1) {  // 0x4CDE1 選擇 Aegis Model
+    else if (menu->number_value == 0x4CDE1) {    // 0x4CDE1 選擇 Aegis Model
         if (focus_item->type == MOST_OPTIONS) {  // MOST_OPTIONS 上下選擇
             if (action == Focus_Previous) {
                 if (options_select_index > 0) {
@@ -3952,7 +3977,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 action          = Focus_Next;
                 execute_default = true;
             }
-            else if (action == Focus_Return) {   // 回MENU上一層
+            else if (action == Focus_Return) {  // 回MENU上一層
                 Slf_MENU_RETURN();
                 options_select_index = TIRE_CHECKER;
                 RefreshNewFocusIndex(1);
@@ -3964,10 +3989,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 action          = Focus_Previous;  // 回 MOST_OPTIONS 上下選擇
                 execute_default = true;
             }
-            else if (action == Focus_OnEnter) {  //  按下確認
+            else if (action == Focus_OnEnter) {    //  按下確認
                 if (strcmp(aegis_model_List[options_select_index], "Aegis Tire Checker") == 0) {
-                    EnterNextMenu(create_fewOptions_menu((char*)aegis_model_List[options_select_index], focus_item->title_id, 2));
-                    menu->number_value = 0x4CA3; // 0x4CA3 選擇Tire Checker 位置
+                    EnterNextMenu(create_fewOptions_menu((char *)aegis_model_List[options_select_index], focus_item->title_id, 2));
+                    menu->number_value = 0x4CA3;   // 0x4CA3 選擇Tire Checker 位置
                     RefreshNewFocusIndex(1);
                     printf("Select Aegis Tire Checker \n");
                     return;
@@ -3975,7 +4000,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
         }
     }
-    else if (menu->number_value == 0x4CDE2) {  // 0x4CDE2 選擇 RideControl Model
+    else if (menu->number_value == 0x4CDE2) {    // 0x4CDE2 選擇 RideControl Model
         if (focus_item->type == MOST_OPTIONS) {  // MOST_OPTIONS 上下選擇
             if (action == Focus_Previous) {
                 if (options_select_index > 0) {
@@ -3997,7 +4022,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 action          = Focus_Next;
                 execute_default = true;
             }
-            else if (action == Focus_Return) {   // 回MENU上一層
+            else if (action == Focus_Return) {  // 回MENU上一層
                 Slf_MENU_RETURN();
                 options_select_index = REMOTE_AIR;
                 RefreshNewFocusIndex(1);
@@ -4009,10 +4034,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 action          = Focus_Previous;  // 回 MOST_OPTIONS 上下選擇
                 execute_default = true;
             }
-            else if (action == Focus_OnEnter) {  //  按下確認
+            else if (action == Focus_OnEnter) {    //  按下確認
                 if (strcmp(ridecontrol_model_List[options_select_index], "RideControl Ergo 5") == 0) {
-                    EnterNextMenu(create_fewOptions_menu((char*)ridecontrol_model_List[options_select_index], focus_item->title_id, 2));
-                    menu->number_value = 0x4CA2; // 0x4CA2 選擇Remote Air 角色
+                    EnterNextMenu(create_fewOptions_menu((char *)ridecontrol_model_List[options_select_index], focus_item->title_id, 2));
+                    menu->number_value = 0x4CA2;   // 0x4CA2 選擇Remote Air 角色
                     RefreshNewFocusIndex(1);
                     printf("Select RideControl Ergo 5 \n");
                     return;
@@ -4022,15 +4047,16 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (menu->number_value == 0x4CA2) {  // 0x4CA2 選擇Remote Air 角色
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             RefreshNewFocusIndex(1);
             return;
         }
         else if (action == Focus_OnEnter) {
-
             uint8_t already_paired = 0;
 
             scan_evt_buffer = SLF_EVT_SCAN_NONE;
@@ -4041,7 +4067,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
                 bond_accessory.remote_airs_count   = 1;
                 bond_accessory.remote_airs[0].type = RemoteAirType_REMOTE_AIR_TYPE_LEFT;
-                SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE_AIR_LEFT_EXIST, (void*)&already_paired);
+                SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE_AIR_LEFT_EXIST, (void *)&already_paired);
             }
             else if (strcmp(focus_item->title, "Right") == 0) {
                 scan_evt_buffer = SLF_EVT_SCAN_REMOTE_AIR_RIGHT;
@@ -4049,20 +4075,20 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
                 bond_accessory.remote_airs_count   = 1;
                 bond_accessory.remote_airs[0].type = RemoteAirType_REMOTE_AIR_TYPE_RIGHT;
-                SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE_AIR_RIGHT_EXIST, (void*)&already_paired);
+                SLF_EVENT_HANDLER(SLF_EVT_CHECK_REMOTE_AIR_RIGHT_EXIST, (void *)&already_paired);
             }
 
             if (already_paired) {
                 // ------ 提醒 Accessory 已經配對過 ---------------
                 EnterNextMenu(create_fewOptions_menu("Add accessories", 0, 2));
-                menu->number_value = 0x4CA4; // 0x4CA4 提示已配對
+                menu->number_value = 0x4CA4;  // 0x4CA4 提示已配對
                 RefreshNewFocusIndex(1);
                 printf("Already paired hint\n");
             }
             else {
                 SLF_EVENT_HANDLER(scan_evt_buffer, NULL);
                 EnterNextMenu(create_mostOptionsWithIcon_menu("Add accessories", focus_item->title_id));
-                menu->number_value = 0x4CAF; // 0x4CAF 掃描中 Scanning...
+                menu->number_value = 0x4CAF;  // 0x4CAF 掃描中 Scanning...
                 RefreshNewFocusIndex(2);
             }
             return;
@@ -4070,15 +4096,16 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (menu->number_value == 0x4CA3) {  // 0x4CA3 選擇Tire Checker 位置
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             RefreshNewFocusIndex(1);
             return;
         }
         else if (action == Focus_OnEnter) {
-
             scan_evt_buffer = SLF_EVT_SCAN_NONE;
 
             if (strcmp(focus_item->title, "Front") == 0) {
@@ -4101,7 +4128,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             if (already_paired) {
                 // ------ 提醒 Accessory 已經配對過 ---------------
                 EnterNextMenu(create_fewOptions_menu("Add accessories", 0, 2));
-                menu->number_value = 0x4CA4; // 0x4CA4 提示已配對
+                menu->number_value = 0x4CA4;  // 0x4CA4 提示已配對
                 RefreshNewFocusIndex(1);
                 printf("Already paired hint\n");
             }
@@ -4109,7 +4136,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 SLF_EVENT_HANDLER(scan_evt_buffer, NULL);
 
                 EnterNextMenu(create_mostOptionsWithIcon_menu("Add accessories", focus_item->title_id));
-                menu->number_value = 0x4CAF; // 0x4CAF 掃描中 Scanning...
+                menu->number_value = 0x4CAF;  // 0x4CAF 掃描中 Scanning...
                 RefreshNewFocusIndex(2);
             }
             return;
@@ -4117,8 +4144,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (strcmp(menu->title, "Add accessories") == 0) {
-
-        if (menu->number_value == 0x4CA1) {    // 0x4CA1 選擇Scan類型
+        if (menu->number_value == 0x4CA1) {          // 0x4CA1 選擇Scan類型
 
             if (focus_item->type == MOST_OPTIONS) {  // MOST_OPTIONS 上下選擇
                 if (action == Focus_Previous) {
@@ -4143,29 +4169,29 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     action          = Focus_Next;
                     execute_default = true;
                 }
-                else if (action == Focus_Return) {   // 回MENU上一層
+                else if (action == Focus_Return) {  // 回MENU上一層
                     Slf_MENU_RETURN();
                     return;
                 }
             }
-            else if (focus_item->type == CONFIRM_OPTION) { 
+            else if (focus_item->type == CONFIRM_OPTION) {
                 if (action == Focus_Return) {
                     action          = Focus_Previous;  // 回 MOST_OPTIONS 上下選擇
                     execute_default = true;
                 }
-                else if (action == Focus_OnEnter) {  //  按下確認
+                else if (action == Focus_OnEnter) {    //  按下確認
 
                     if (strcmp(Acc_type_List[options_select_index], Acc_type_List[TIRE_CHECKER]) == 0) {
-                        EnterNextMenu(create_mostOptions_menu((char*)Acc_type_List[options_select_index], focus_item->title_id, 0));
-                        menu->number_value = 0x4CDE1; // 0x4CDE1 選擇 Aegis Model
+                        EnterNextMenu(create_mostOptions_menu((char *)Acc_type_List[options_select_index], focus_item->title_id, 0));
+                        menu->number_value   = 0x4CDE1;  // 0x4CDE1 選擇 Aegis Model
                         options_select_index = 0;
                         RefreshNewFocusIndex(1);
                         printf("Select Aegis \n");
                         return;
                     }
                     else if (strcmp(Acc_type_List[options_select_index], Acc_type_List[REMOTE_AIR]) == 0) {
-                        EnterNextMenu(create_mostOptions_menu((char*)Acc_type_List[options_select_index], focus_item->title_id, 0));
-                        menu->number_value = 0x4CDE2; // 0x4CDE2 選擇 RideControl Model
+                        EnterNextMenu(create_mostOptions_menu((char *)Acc_type_List[options_select_index], focus_item->title_id, 0));
+                        menu->number_value   = 0x4CDE2;  // 0x4CDE2 選擇 RideControl Model
                         options_select_index = 0;
                         RefreshNewFocusIndex(1);
                         printf("Select RideControl \n");
@@ -4175,22 +4201,23 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
         }
 
-        else if (menu->number_value == 0x4CA4) {   // 0x4CA4 提示已配對
-            if      (action == Focus_Previous) execute_default = true;
-            else if (action == Focus_Next)     execute_default = true;
+        else if (menu->number_value == 0x4CA4) {  // 0x4CA4 提示已配對
+            if (action == Focus_Previous)
+                execute_default = true;
+            else if (action == Focus_Next)
+                execute_default = true;
             else if (action == Focus_Return) {
                 Slf_MENU_RETURN();
                 RefreshNewFocusIndex(1);
                 return;
             }
             else if (action == Focus_OnEnter) {
-
                 if (strcmp(focus_item->title, "Yes") == 0) {
                     SLF_EVENT_HANDLER(scan_evt_buffer, NULL);
 
                     printf("Yes\n");
                     EnterNextMenu(create_mostOptionsWithIcon_menu("Add accessories", focus_item->title_id));
-                    menu->number_value = 0x4CAF; // 0x4CAF 掃描中 Scanning...
+                    menu->number_value = 0x4CAF;  // 0x4CAF 掃描中 Scanning...
                     RefreshNewFocusIndex(2);
                     return;
                 }
@@ -4201,14 +4228,12 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     RefreshNewFocusIndex(1);
                     return;
                 }
-
             }
         }
 
-        else if (menu->number_value == 0x4CAF) {   // 0x4CAF 掃描中 Scanning...
+        else if (menu->number_value == 0x4CAF) {  // 0x4CAF 掃描中 Scanning...
 
             if (action == Focus_Return) {
-
                 SLF_EVENT_HANDLER(SLF_EVT_STOP_SCAN_REMOTE_AIR, NULL);
                 while (menu->number_value != 0x4CA1) {
                     Slf_MENU_RETURN();
@@ -4228,10 +4253,9 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
         }
 
-        else if (menu->number_value == 0x404FD) {   // 0x404FD Not Found 掃描 Timeout
+        else if (menu->number_value == 0x404FD) {  // 0x404FD Not Found 掃描 Timeout
 
             if (action == Focus_Return) {
-
                 if (strcmp(focus_item->title, "Confirm") == 0) {
                     action          = Focus_Previous;
                     execute_default = true;
@@ -4239,7 +4263,6 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (action == Focus_OnEnter) {
                 if (strcmp(focus_item->title, "Confirm") == 0) {
-
                     SLF_EVENT_HANDLER(SLF_EVT_STOP_SCAN_REMOTE_AIR, NULL);
                     while (menu->number_value != 0x4CA1) {
                         Slf_MENU_RETURN();
@@ -4253,15 +4276,14 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
         }
 
-        else if (menu->number_value == 0x200FD) { // 0x200FD Device Found 顯示裝置列表
+        else if (menu->number_value == 0x200FD) {  // 0x200FD Device Found 顯示裝置列表
             if (focus_item->type == MOST_OPTIONS_WITH_ICON) {
                 if (action == Focus_Previous) {
-
                     if (scan_result.devices_count == 1) return;
 
                     if (options_select_index == 0) {
                         options_select_index = scan_result.devices_count - 1;
-                    } 
+                    }
                     else if (options_select_index > 0) {
                         options_select_index--;
                     }
@@ -4270,7 +4292,6 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     return;
                 }
                 else if (action == Focus_Next) {
-
                     if (scan_result.devices_count == 1) return;
 
                     if (options_select_index == (scan_result.devices_count - 1)) {
@@ -4307,7 +4328,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
                     if (bond_accessory.remote_airs_count == 1) {
                         bond_accessory.remote_airs[0].has_info = true;
-                        
+
                         bond_accessory.remote_airs[0].info.has_ble_name = scan_result.devices[options_select_index].has_name;
                         strcpy(bond_accessory.remote_airs[0].info.ble_name, scan_result.devices[options_select_index].name);
 
@@ -4320,12 +4341,11 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                         bond_accessory.remote_airs[0].info.has_bond = true;
                         bond_accessory.remote_airs[0].info.bond     = true;
 
-                        SLF_EVENT_HANDLER(SLF_EVT_BOND_SCAN_REMOTE_AIR, (void*)&bond_accessory);
+                        SLF_EVENT_HANDLER(SLF_EVT_BOND_SCAN_REMOTE_AIR, (void *)&bond_accessory);
                     }
 
                     else if (bond_accessory.has_giant_tpms) {
                         if (bond_accessory.giant_tpms.has_front) {
-
                             bond_accessory.giant_tpms.front.has_info = true;
 
                             bond_accessory.giant_tpms.front.info.has_ble_name = scan_result.devices[options_select_index].has_name;
@@ -4343,7 +4363,6 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                             // SLF_EVENT_HANDLER(SLF_EVT_BOND_SCAN_ACCESSORY, (void*)&bond_accessory);
                         }
                         else if (bond_accessory.giant_tpms.has_rear) {
-
                             bond_accessory.giant_tpms.rear.has_info = true;
 
                             bond_accessory.giant_tpms.rear.info.has_ble_name = scan_result.devices[options_select_index].has_name;
@@ -4360,20 +4379,19 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
                             // SLF_EVENT_HANDLER(SLF_EVT_BOND_SCAN_ACCESSORY, (void*)&bond_accessory);
                         }
-                    
                     }
 
-                    return_delay_cnt = 295;   // 295 = 5.0 sec
+                    return_delay_cnt = 295;  // 295 = 5.0 sec
                     return;
                 }
             }
         }
-
     }
     else if (strcmp(menu->title, "Front Tire Checker") == 0 || strcmp(menu->title, "Rear Tire Checker") == 0) {
-
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
@@ -4385,7 +4403,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (strcmp(focus_item->title, "Forget this device") == 0) {
                 EnterNextMenu(create_fewOptions_menu(menu->title, 0, 2));
-                menu->number_value = 0xFD; // 0xFD = Forget Device [Yes/No] 頁面
+                menu->number_value = 0xFD;  // 0xFD = Forget Device [Yes/No] 頁面
                 RefreshNewFocusIndex(1);
                 return;
             }
@@ -4393,33 +4411,36 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             else if (menu->number_value == 0xFD && strcmp(focus_item->title, "Yes") == 0) {
                 if (strncmp(menu->title, "Front", 5) == 0) {
                     SLF_EVENT_HANDLER(SLF_EVT_FORGET_GIANT_TPMS_FRONT, NULL);
-                    return_delay_cnt = 41;   // 41 = 0.7s,
+                    return_delay_cnt = 41;  // 41 = 0.7s,
                 }
                 else if (strncmp(menu->title, "Rear", 4) == 0) {
                     SLF_EVENT_HANDLER(SLF_EVT_FORGET_GIANT_TPMS_REAR, NULL);
-                    return_delay_cnt = 41;   // 41 = 0.7s,
+                    return_delay_cnt = 41;  // 41 = 0.7s,
                 }
                 return;
             }
-            else if (menu->number_value == 0xFD && strcmp(focus_item->title, "No") == 0) {   // Forget Device [Yes/No] 頁面  按下No
+            else if (menu->number_value == 0xFD && strcmp(focus_item->title, "No") == 0) {  // Forget Device [Yes/No] 頁面  按下No
                 Slf_MENU_RETURN();
                 return;
             }
             else if (strcmp(focus_item->title, "Tire pressure upper limit") == 0) {
-                uint16_t psi_max = 1300; // * 0.1 psi
+                uint16_t psi_max = 1300;  // * 0.1 psi
 
                 // 發 callback 去問 psi_max
                 Slf_EventType_t evt;
-                if      (strncmp(menu->title, "Front", 5) == 0) evt = SLF_EVT_GET_GIANT_TPMS_FRONT_UPPER_LIMIT;
-                else if (strncmp(menu->title, "Rear", 4)  == 0) evt = SLF_EVT_GET_GIANT_TPMS_REAR_UPPER_LIMIT;
+                if (strncmp(menu->title, "Front", 5) == 0)
+                    evt = SLF_EVT_GET_GIANT_TPMS_FRONT_UPPER_LIMIT;
+                else if (strncmp(menu->title, "Rear", 4) == 0)
+                    evt = SLF_EVT_GET_GIANT_TPMS_REAR_UPPER_LIMIT;
 
-                if (slf_event_handler != NULL) slf_event_handler(evt, (void*)&psi_max);
+                if (slf_event_handler != NULL) slf_event_handler(evt, (void *)&psi_max);
 
-                uint8_t config_unit = get_tpms_unit(); // 0:公制 1:英制
+                uint8_t config_unit = get_tpms_unit();                             // 0:公制 1:英制
 
-                if        (config_unit == 1) {   // 英制
+                if (config_unit == 1) {                                            // 英制
                     EnterNextMenu(create_numOptions_menu(focus_item->title, focus_item->title_id, 3, psi_max / 10));
-                } else if (config_unit == 0) {   // 公制
+                }
+                else if (config_unit == 0) {                                       // 公制
                     uint16_t bar_max = round_div((psi_max * 10000 * 10), 145038);  // 0.1 psi -> 0.01 bar
                     EnterNextMenu(create_numWith2DecimalOptions_menu(focus_item->title, focus_item->title_id, 3, bar_max));
                 }
@@ -4427,20 +4448,23 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 return;
             }
             else if (strcmp(focus_item->title, "Tire pressure lower limit") == 0) {
-                uint16_t psi_min = 150; // * 0.1 psi
+                uint16_t psi_min = 150;  // * 0.1 psi
 
                 // 發 callback 去問 psi_min
                 Slf_EventType_t evt;
-                if      (strncmp(menu->title, "Front", 5) == 0) evt = SLF_EVT_GET_GIANT_TPMS_FRONT_LOWER_LIMIT;
-                else if (strncmp(menu->title, "Rear", 4)  == 0) evt = SLF_EVT_GET_GIANT_TPMS_REAR_LOWER_LIMIT;
+                if (strncmp(menu->title, "Front", 5) == 0)
+                    evt = SLF_EVT_GET_GIANT_TPMS_FRONT_LOWER_LIMIT;
+                else if (strncmp(menu->title, "Rear", 4) == 0)
+                    evt = SLF_EVT_GET_GIANT_TPMS_REAR_LOWER_LIMIT;
 
-                if (slf_event_handler != NULL) slf_event_handler(evt, (void*)&psi_min);
+                if (slf_event_handler != NULL) slf_event_handler(evt, (void *)&psi_min);
 
-                uint8_t config_unit = get_tpms_unit(); // 0:公制 1:英制
+                uint8_t config_unit = get_tpms_unit();  // 0:公制 1:英制
 
-                if        (config_unit == 1) {
+                if (config_unit == 1) {
                     EnterNextMenu(create_numOptions_menu(focus_item->title, focus_item->title_id, 3, psi_min / 10));
-                } else if (config_unit == 0) {
+                }
+                else if (config_unit == 0) {
                     uint16_t bar_min = round_div((psi_min * 10000 * 10), 145038);  // 0.1 psi -> 0.01 bar
                     EnterNextMenu(create_numWith2DecimalOptions_menu(focus_item->title, focus_item->title_id, 3, bar_min));
                 }
@@ -4452,14 +4476,16 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
     else if (strcmp(menu->title, "Tire pressure upper limit") == 0) {
         if (focus_item->type == NUMBER_OPTIONS || focus_item->type == NUMBER_WITH_2DECIMAL_OPTIONS) {
-
-            if      (action == Focus_Previous)   execute_numbers = true;
-            else if (action == Focus_Next)       execute_numbers = true;
+            if (action == Focus_Previous)
+                execute_numbers = true;
+            else if (action == Focus_Next)
+                execute_numbers = true;
             else if (action == Focus_Return) {
                 if (focus_item->index > 1) {
                     action          = Focus_Previous;
                     execute_default = true;
-                } else {
+                }
+                else {
                     Slf_MENU_RETURN();
                     return;
                 }
@@ -4475,8 +4501,8 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 execute_default = true;
             }
             else if (action == Focus_OnEnter) {
-                uint8_t options_amount   = RefreshMenuIndex(focus_item->parent) - 1; // 確認有幾個選項
-                uint8_t value_box_amount = options_amount - 1;                       // -1 扣除 [Confirm Option]
+                uint8_t options_amount   = RefreshMenuIndex(focus_item->parent) - 1;  // 確認有幾個選項
+                uint8_t value_box_amount = options_amount - 1;                        // -1 扣除 [Confirm Option]
 
                 uint32_t output_value = get_output_value_from_boxes(focus_item, value_box_amount);
 
@@ -4484,69 +4510,76 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 uint16_t psi_min;
 
                 Slf_EventType_t evt;
-                if      (strncmp(menu->retMenu->title, "Front", 5) == 0) evt = SLF_EVT_GET_GIANT_TPMS_FRONT_LOWER_LIMIT;
-                else if (strncmp(menu->retMenu->title, "Rear", 4)  == 0) evt = SLF_EVT_GET_GIANT_TPMS_REAR_LOWER_LIMIT;
+                if (strncmp(menu->retMenu->title, "Front", 5) == 0)
+                    evt = SLF_EVT_GET_GIANT_TPMS_FRONT_LOWER_LIMIT;
+                else if (strncmp(menu->retMenu->title, "Rear", 4) == 0)
+                    evt = SLF_EVT_GET_GIANT_TPMS_REAR_LOWER_LIMIT;
 
-                if (slf_event_handler != NULL) slf_event_handler(evt, (void*)&psi_min);
+                if (slf_event_handler != NULL) slf_event_handler(evt, (void *)&psi_min);
 
-                uint8_t config_unit = get_tpms_unit(); // 0:公制 1:英制
+                uint8_t config_unit = get_tpms_unit();  // 0:公制 1:英制
 
-                if      (config_unit == 1) {  // 英制
-                    if      (output_value > TPMS_UPPER_LIMIT_PSI_MAX) output_value = TPMS_UPPER_LIMIT_PSI_MAX;
-                    else if (output_value < TPMS_LOWER_LIMIT_PSI_MIN) output_value = TPMS_LOWER_LIMIT_PSI_MIN;
+                if (config_unit == 1) {                 // 英制
+                    if (output_value > TPMS_UPPER_LIMIT_PSI_MAX)
+                        output_value = TPMS_UPPER_LIMIT_PSI_MAX;
+                    else if (output_value < TPMS_LOWER_LIMIT_PSI_MIN)
+                        output_value = TPMS_LOWER_LIMIT_PSI_MIN;
                 }
                 else if (config_unit == 0) {  // 公制
-                    if      (output_value > TPMS_UPPER_LIMIT_BAR_MAX) output_value = TPMS_UPPER_LIMIT_BAR_MAX;
-                    else if (output_value < TPMS_LOWER_LIMIT_BAR_MIN) output_value = TPMS_LOWER_LIMIT_BAR_MIN;
+                    if (output_value > TPMS_UPPER_LIMIT_BAR_MAX)
+                        output_value = TPMS_UPPER_LIMIT_BAR_MAX;
+                    else if (output_value < TPMS_LOWER_LIMIT_BAR_MIN)
+                        output_value = TPMS_LOWER_LIMIT_BAR_MIN;
                 }
 
                 uint16_t psi_max;
-                if      (config_unit == 1) {  // 英制
-                    psi_max = output_value * 10; // psi -> 0.1 psi
+                if (config_unit == 1) {                                  // 英制
+                    psi_max = output_value * 10;                         // psi -> 0.1 psi
                 }
-                else if (config_unit == 0) {  // 公制
-                    psi_max = round_div(output_value * 145038, 100000); // 0.01 bar -> 0.1 psi
+                else if (config_unit == 0) {                             // 公制
+                    psi_max = round_div(output_value * 145038, 100000);  // 0.01 bar -> 0.1 psi
                 }
 
                 // 防止 psi_max < psi_min
                 if (psi_max < psi_min) {
                     uint16_t psi_max_tmp = psi_max;
-                    psi_max = psi_min;
-                    psi_min = psi_max_tmp;
+                    psi_max              = psi_min;
+                    psi_min              = psi_max_tmp;
                 }
                 return_delay_cnt = 29;  // 0.5s
 
-                if      (strncmp(menu->retMenu->title, "Front", 5) == 0){
+                if (strncmp(menu->retMenu->title, "Front", 5) == 0) {
                     // 發 callback 去設定 psi_max
-                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_UPPER_LIMIT, (void*)&psi_max);
+                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_UPPER_LIMIT, (void *)&psi_max);
                     // 發 callback 去設定 psi_min
-                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_LOWER_LIMIT, (void*)&psi_min);
+                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_LOWER_LIMIT, (void *)&psi_min);
                     // 發 callback 去設定 前輪 TPMS 上下限
                     if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_TO_SG, NULL);
                 }
-                else if (strncmp(menu->retMenu->title, "Rear", 4)  == 0){
+                else if (strncmp(menu->retMenu->title, "Rear", 4) == 0) {
                     // 發 callback 去設定 psi_max
-                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_UPPER_LIMIT, (void*)&psi_max);
+                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_UPPER_LIMIT, (void *)&psi_max);
                     // 發 callback 去設定 psi_min
-                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_LOWER_LIMIT, (void*)&psi_min);
+                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_LOWER_LIMIT, (void *)&psi_min);
                     // 發 callback 去設定 前輪 TPMS 上下限
                     if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_TO_SG, NULL);
                 }
                 return;
             }
         }
-
     }
     else if (strcmp(menu->title, "Tire pressure lower limit") == 0) {
         if (focus_item->type == NUMBER_OPTIONS || focus_item->type == NUMBER_WITH_2DECIMAL_OPTIONS) {
-
-            if      (action == Focus_Previous)   execute_numbers = true;
-            else if (action == Focus_Next)       execute_numbers = true;
+            if (action == Focus_Previous)
+                execute_numbers = true;
+            else if (action == Focus_Next)
+                execute_numbers = true;
             else if (action == Focus_Return) {
                 if (focus_item->index > 1) {
                     action          = Focus_Previous;
                     execute_default = true;
-                } else {
+                }
+                else {
                     Slf_MENU_RETURN();
                     return;
                 }
@@ -4560,9 +4593,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             if (action == Focus_Return) {
                 action          = Focus_Previous;
                 execute_default = true;
-            } else if (action == Focus_OnEnter) {
-                uint8_t options_amount   = RefreshMenuIndex(focus_item->parent) - 1; // 確認有幾個選項
-                uint8_t value_box_amount = options_amount - 1;                       // -1 扣除 [Confirm Option]
+            }
+            else if (action == Focus_OnEnter) {
+                uint8_t options_amount   = RefreshMenuIndex(focus_item->parent) - 1;  // 確認有幾個選項
+                uint8_t value_box_amount = options_amount - 1;                        // -1 扣除 [Confirm Option]
 
                 uint32_t output_value = get_output_value_from_boxes(focus_item, value_box_amount);
 
@@ -4570,52 +4604,58 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 uint16_t psi_max;
 
                 Slf_EventType_t evt;
-                if      (strncmp(menu->retMenu->title, "Front", 5) == 0) evt = SLF_EVT_GET_GIANT_TPMS_FRONT_UPPER_LIMIT;
-                else if (strncmp(menu->retMenu->title, "Rear", 4)  == 0) evt = SLF_EVT_GET_GIANT_TPMS_REAR_UPPER_LIMIT;
+                if (strncmp(menu->retMenu->title, "Front", 5) == 0)
+                    evt = SLF_EVT_GET_GIANT_TPMS_FRONT_UPPER_LIMIT;
+                else if (strncmp(menu->retMenu->title, "Rear", 4) == 0)
+                    evt = SLF_EVT_GET_GIANT_TPMS_REAR_UPPER_LIMIT;
 
-                if (slf_event_handler != NULL) slf_event_handler(evt, (void*)&psi_max);
+                if (slf_event_handler != NULL) slf_event_handler(evt, (void *)&psi_max);
 
-                uint8_t config_unit = get_tpms_unit(); // 0:公制 1:英制
+                uint8_t config_unit = get_tpms_unit();  // 0:公制 1:英制
 
-                if      (config_unit == 1) {  // 英制
-                    if      (output_value > TPMS_UPPER_LIMIT_PSI_MAX) output_value = TPMS_UPPER_LIMIT_PSI_MAX;
-                    else if (output_value < TPMS_LOWER_LIMIT_PSI_MIN) output_value = TPMS_LOWER_LIMIT_PSI_MIN;
+                if (config_unit == 1) {                 // 英制
+                    if (output_value > TPMS_UPPER_LIMIT_PSI_MAX)
+                        output_value = TPMS_UPPER_LIMIT_PSI_MAX;
+                    else if (output_value < TPMS_LOWER_LIMIT_PSI_MIN)
+                        output_value = TPMS_LOWER_LIMIT_PSI_MIN;
                 }
                 else if (config_unit == 0) {  // 公制
-                    if      (output_value > TPMS_UPPER_LIMIT_BAR_MAX) output_value = TPMS_UPPER_LIMIT_BAR_MAX;
-                    else if (output_value < TPMS_LOWER_LIMIT_BAR_MIN) output_value = TPMS_LOWER_LIMIT_BAR_MIN;
+                    if (output_value > TPMS_UPPER_LIMIT_BAR_MAX)
+                        output_value = TPMS_UPPER_LIMIT_BAR_MAX;
+                    else if (output_value < TPMS_LOWER_LIMIT_BAR_MIN)
+                        output_value = TPMS_LOWER_LIMIT_BAR_MIN;
                 }
 
                 uint16_t psi_min;
-                if      (config_unit == 1) {  // 英制
-                    psi_min = output_value * 10; // psi -> 0.1 psi
+                if (config_unit == 1) {                                  // 英制
+                    psi_min = output_value * 10;                         // psi -> 0.1 psi
                 }
-                else if (config_unit == 0) {  // 公制
-                    psi_min = round_div(output_value * 145038, 100000); // 0.01 bar -> 0.1 psi
+                else if (config_unit == 0) {                             // 公制
+                    psi_min = round_div(output_value * 145038, 100000);  // 0.01 bar -> 0.1 psi
                 }
 
                 // 防止 psi_min > psi_max
                 if (psi_min > psi_max) {
                     uint16_t psi_max_tmp = psi_max;
-                    psi_max = psi_min;
-                    psi_min = psi_max_tmp;
+                    psi_max              = psi_min;
+                    psi_min              = psi_max_tmp;
                 }
 
                 return_delay_cnt = 29;  // 0.5s
 
-                if      (strncmp(menu->retMenu->title, "Front", 5) == 0){
+                if (strncmp(menu->retMenu->title, "Front", 5) == 0) {
                     // 發 callback 去設定 psi_max
-                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_UPPER_LIMIT, (void*)&psi_max);
+                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_UPPER_LIMIT, (void *)&psi_max);
                     // 發 callback 去設定 psi_min
-                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_LOWER_LIMIT, (void*)&psi_min);
+                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_LOWER_LIMIT, (void *)&psi_min);
                     // 發 callback 去設定 前輪 TPMS 上下限
                     if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_FRONT_TO_SG, NULL);
                 }
-                else if (strncmp(menu->retMenu->title, "Rear", 4)  == 0){
+                else if (strncmp(menu->retMenu->title, "Rear", 4) == 0) {
                     // 發 callback 去設定 psi_max
-                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_UPPER_LIMIT, (void*)&psi_max);
+                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_UPPER_LIMIT, (void *)&psi_max);
                     // 發 callback 去設定 psi_min
-                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_LOWER_LIMIT, (void*)&psi_min);
+                    if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_LOWER_LIMIT, (void *)&psi_min);
                     // 發 callback 去設定 前輪 TPMS 上下限
                     if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_SET_GIANT_TPMS_REAR_TO_SG, NULL);
                 }
@@ -4625,20 +4665,22 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 
     else if (strcmp(menu->title, "Left RideControl") == 0 || strcmp(menu->title, "Right RideControl") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
-        else if (action == Focus_Return) { 
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
+        else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
-           if (strcmp(focus_item->title, "Return") == 0) {
+            if (strcmp(focus_item->title, "Return") == 0) {
                 Slf_MENU_RETURN();
                 return;
             }
             else if (strcmp(focus_item->title, "Forget this device") == 0) {
                 EnterNextMenu(create_fewOptions_menu(menu->title, 0, 2));
-                menu->number_value = 0xFD; // 0xFD = Forget Device [Yes/No] 頁面
+                menu->number_value = 0xFD;  // 0xFD = Forget Device [Yes/No] 頁面
                 RefreshNewFocusIndex(1);
                 return;
             }
@@ -4646,19 +4688,18 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             else if (menu->number_value == 0xFD && strcmp(focus_item->title, "Yes") == 0) {
                 if (strncmp(menu->title, "Left", 4) == 0) {
                     SLF_EVENT_HANDLER(SLF_EVT_FORGET_REMOTE_AIR_LEFT, NULL);
-                    return_delay_cnt = 118;   // 118 = 2.0s,
+                    return_delay_cnt = 118;  // 118 = 2.0s,
                 }
                 else if (strncmp(menu->title, "Right", 5) == 0) {
                     SLF_EVENT_HANDLER(SLF_EVT_FORGET_REMOTE_AIR_RIGHT, NULL);
-                    return_delay_cnt = 118;   // 118 = 2.0s,
+                    return_delay_cnt = 118;  // 118 = 2.0s,
                 }
                 return;
             }
-            else if (menu->number_value == 0xFD && strcmp(focus_item->title, "No") == 0) {   // Forget Device [Yes/No] 頁面  按下No
+            else if (menu->number_value == 0xFD && strcmp(focus_item->title, "No") == 0) {  // Forget Device [Yes/No] 頁面  按下No
                 Slf_MENU_RETURN();
                 return;
             }
-
         }
     }
 
@@ -4666,43 +4707,45 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
 #pragma region System
     else if (strcmp(menu->title, "ANT+ Broadcast") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
-        else if (action == Focus_Return) { 
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
+        else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
             uint8_t ant_broadcast = 0;
-            if (strcmp(focus_item->title, "Yes") == 0)   ant_broadcast = 1;
-            if (strcmp(focus_item->title, "No") == 0)    ant_broadcast = 0;
-            SLF_EVENT_HANDLER(SLF_EVT_SET_ANT_BROADCAST, (void*)&ant_broadcast);
-            Slf_MENU_RETURN(); 
+            if (strcmp(focus_item->title, "Yes") == 0) ant_broadcast = 1;
+            if (strcmp(focus_item->title, "No") == 0) ant_broadcast = 0;
+            SLF_EVENT_HANDLER(SLF_EVT_SET_ANT_BROADCAST, (void *)&ant_broadcast);
+            Slf_MENU_RETURN();
             return;
         }
     }
     else if (strcmp(menu->title, "Language") == 0) {
         if (focus_item->type == MOST_OPTIONS) {
-            if      (action == Focus_Previous) {
+            if (action == Focus_Previous) {
                 if (sys_lang > 0) sys_lang--;
-                //else              sys_lang = NUM_LANGUAGES - 1;  // cycle
+                // else              sys_lang = NUM_LANGUAGES - 1;  // cycle
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
             else if (action == Focus_Next) {
                 if (sys_lang < (NUM_LANGUAGES - 1)) sys_lang++;
-                //else                                sys_lang = 0;  // cycle
+                // else                                sys_lang = 0;  // cycle
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
             else if (action == Focus_Return) {
                 if (strcmp(menu->retMenu->title, "Welcome") == 0) {
                     focus_item->parent->retMenu->refresh = 1;
-                    Slf_MENU_RETURN(); 
+                    Slf_MENU_RETURN();
                     return;
                 }
-                sys_lang = focus_item->parent->number_value; // 語言選單按上一頁 回到修改前的語系
-                Slf_MENU_RETURN(); 
+                sys_lang = focus_item->parent->number_value;  // 語言選單按上一頁 回到修改前的語系
+                Slf_MENU_RETURN();
                 return;
             }
             else if (action == Focus_OnEnter) {
@@ -4719,8 +4762,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 SLF_EVENT_HANDLER(SLF_EVT_SET_SYSTEM_LANGUAGE, NULL);
                 if (strcmp(menu->retMenu->title, "Welcome") == 0) {
                     EnterNextMenu(create_fewOptions_menu("Unit", 0, 2));
-                    if      (sys_unit == 0) RefreshNewFocusIndex(1); // Metric
-                    else if (sys_unit == 1) RefreshNewFocusIndex(2); // Imperial
+                    if (sys_unit == 0)
+                        RefreshNewFocusIndex(1);  // Metric
+                    else if (sys_unit == 1)
+                        RefreshNewFocusIndex(2);  // Imperial
                     return;
                 }
                 Slf_MENU_RETURN();
@@ -4729,8 +4774,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
         }
     }
     else if (strcmp(menu->title, "Date & Time") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
@@ -4742,7 +4789,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (strcmp(focus_item->title, "Date") == 0) {
                 EnterNextMenu(create_year_menu(date_year));
-                RefreshNewFocusIndex(2); // 西元年只給修改後2位數 EX: 2024 只能修改後面的 20[24]
+                RefreshNewFocusIndex(2);  // 西元年只給修改後2位數 EX: 2024 只能修改後面的 20[24]
 
                 // ------ 進入Date設定 將設置前的 date_year, date_month, date_day 記起來 ---------
                 date_year_chk  = date_year;
@@ -4762,19 +4809,17 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
         }
     }
     else if (strcmp(menu->title, "Date") == 0) {
-
         if (focus_item->type == YEAR_OPTIONS) {
-
             if (focus_item->title_id == 2) {
-                if      (action == Focus_Previous) {
+                if (action == Focus_Previous) {
                     if (focus_item->number_value < 99) focus_item->number_value++;
-                    //else 
+                    // else
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
                 else if (action == Focus_Next) {
                     if (focus_item->number_value > 0) focus_item->number_value--;
-                    //else 
+                    // else
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
@@ -4789,11 +4834,12 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
         }
         else if (focus_item->type == DATE_OPTIONS) {
-
-            if (focus_item->title_id == 1) { // 設定 "月"
-                if      (action == Focus_Previous) {
-                    if (focus_item->number_value < MONTH_NUM) focus_item->number_value++;
-                    else                                      focus_item->number_value = 1; // cycle
+            if (focus_item->title_id == 1) {  // 設定 "月"
+                if (action == Focus_Previous) {
+                    if (focus_item->number_value < MONTH_NUM)
+                        focus_item->number_value++;
+                    else
+                        focus_item->number_value = 1;  // cycle
 
                     uint8_t year      = 100 * focus_item->parent->retMenu->child->number_value + focus_item->parent->retMenu->child->next->number_value;
                     uint8_t month     = focus_item->number_value;
@@ -4805,8 +4851,10 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     return;
                 }
                 else if (action == Focus_Next) {
-                    if (focus_item->number_value > 1) focus_item->number_value--;
-                    else                              focus_item->number_value = MONTH_NUM; // cycle
+                    if (focus_item->number_value > 1)
+                        focus_item->number_value--;
+                    else
+                        focus_item->number_value = MONTH_NUM;  // cycle
 
                     uint8_t year      = 100 * focus_item->parent->retMenu->child->number_value + focus_item->parent->retMenu->child->next->number_value;
                     uint8_t month     = focus_item->number_value;
@@ -4817,7 +4865,7 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
-                else if (action == Focus_Return) {   // 回到"年"設定
+                else if (action == Focus_Return) {  // 回到"年"設定
                     Slf_MENU_RETURN();
                     action          = Focus_Previous;
                     execute_default = true;
@@ -4827,28 +4875,32 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                     execute_default = true;
                 }
             }
-            else if (focus_item->title_id == 2) { // 設定 "日"
-                if      (action == Focus_Previous) {
+            else if (focus_item->title_id == 2) {  // 設定 "日"
+                if (action == Focus_Previous) {
                     // 確認該月份有幾天
-                    uint8_t year = 100 * focus_item->parent->retMenu->child->number_value + focus_item->parent->retMenu->child->next->number_value;
+                    uint8_t year  = 100 * focus_item->parent->retMenu->child->number_value + focus_item->parent->retMenu->child->next->number_value;
                     uint8_t month = focus_item->parent->child->number_value;
 
-                    if (focus_item->number_value <  getDaysInMonth(year, month)) focus_item->number_value++;
-                    else                                                         focus_item->number_value = 1; // cycle
+                    if (focus_item->number_value < getDaysInMonth(year, month))
+                        focus_item->number_value++;
+                    else
+                        focus_item->number_value = 1;  // cycle
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
                 else if (action == Focus_Next) {
-                    //確認該月份有幾天
-                    uint8_t year = 100 * focus_item->parent->retMenu->child->number_value + focus_item->parent->retMenu->child->next->number_value;
+                    // 確認該月份有幾天
+                    uint8_t year  = 100 * focus_item->parent->retMenu->child->number_value + focus_item->parent->retMenu->child->next->number_value;
                     uint8_t month = focus_item->parent->child->number_value;
 
-                    if (focus_item->number_value > 1) focus_item->number_value--;
-                    else                              focus_item->number_value = getDaysInMonth(year, month); // cycle
+                    if (focus_item->number_value > 1)
+                        focus_item->number_value--;
+                    else
+                        focus_item->number_value = getDaysInMonth(year, month);  // cycle
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
-                else if (action == Focus_Return) {   // 回到"月"設定
+                else if (action == Focus_Return) {  // 回到"月"設定
                     action          = Focus_Previous;
                     execute_default = true;
                 }
@@ -4885,28 +4937,32 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                         printf("output Date: %d-%02d-%02d\n", set_date_year, set_date_month, set_date_day);
                         return_delay_cnt = 41;  // 41 = 0.7s,
                         return;
-                    } else {
-                        return_delay_cnt = 1; // No Change
+                    }
+                    else {
+                        return_delay_cnt = 1;  // No Change
                         return;
                     }
                 }
             }
         }
-
     }
     else if (strcmp(menu->title, "Time") == 0) {
         if (focus_item->type == TIME_OPTIONS) {
-            if      (focus_item->title_id == 1) {  // 設定"時"
+            if (focus_item->title_id == 1) {  // 設定"時"
 
-                if      (action == Focus_Previous){
-                    if (focus_item->number_value < 23) focus_item->number_value++;
-                    else                               focus_item->number_value = 0;
+                if (action == Focus_Previous) {
+                    if (focus_item->number_value < 23)
+                        focus_item->number_value++;
+                    else
+                        focus_item->number_value = 0;
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
                 else if (action == Focus_Next) {
-                    if (focus_item->number_value > 0) focus_item->number_value--;
-                    else                              focus_item->number_value = 23;
+                    if (focus_item->number_value > 0)
+                        focus_item->number_value--;
+                    else
+                        focus_item->number_value = 23;
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
@@ -4921,15 +4977,19 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
             }
             else if (focus_item->title_id == 2) {  // 設定"分"
 
-                if      (action == Focus_Previous){
-                    if (focus_item->number_value < 59) focus_item->number_value++;
-                    else                               focus_item->number_value = 0;
+                if (action == Focus_Previous) {
+                    if (focus_item->number_value < 59)
+                        focus_item->number_value++;
+                    else
+                        focus_item->number_value = 0;
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
                 else if (action == Focus_Next) {
-                    if (focus_item->number_value > 0) focus_item->number_value--;
-                    else                              focus_item->number_value = 59;
+                    if (focus_item->number_value > 0)
+                        focus_item->number_value--;
+                    else
+                        focus_item->number_value = 59;
                     RefreshNewFocusIndex(focus_idx);
                     return;
                 }
@@ -4963,48 +5023,53 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                         printf("output Time: %02d:%02d\n", set_time_hour, set_time_minute);
                         return_delay_cnt = 41;  // 41 = 0.7s,
                         return;
-                    } else {
-                        return_delay_cnt = 1; // No Change
+                    }
+                    else {
+                        return_delay_cnt = 1;  // No Change
                         return;
                     }
                 }
             }
         }
-
     }
     else if (strcmp(menu->title, "Unit") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
-            if (strcmp(menu->retMenu->title, "Language") == 0) { // 回到 Welcome -> Language
+            if (strcmp(menu->retMenu->title, "Language") == 0) {  // 回到 Welcome -> Language
                 Slf_MENU_RETURN();
                 action          = Focus_Previous;
                 execute_default = true;
-            } else {
+            }
+            else {
                 Slf_MENU_RETURN();
                 return;
             }
         }
         else if (action == Focus_OnEnter) {
-            if (strcmp(focus_item->title, "Metric") == 0)   sys_unit = 0;
+            if (strcmp(focus_item->title, "Metric") == 0) sys_unit = 0;
             if (strcmp(focus_item->title, "Imperial") == 0) sys_unit = 1;
             SLF_EVENT_HANDLER(SLF_EVT_SET_SYSTEM_UNIT, NULL);
 
             if (strcmp(menu->retMenu->title, "Language") == 0) {  // Welcome -> Language -> Unit
                 slf_ui_visible = false;
-                Slf_ui_hide();    // 隱藏 選單頁面
+                Slf_ui_hide();                                    // 隱藏 選單頁面
                 // 實作 發送 完成 First Use的 Callback  讓UI 進到  STATE4_RIDING
-                if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_MENU_EXIT, NULL); // 完成 First Use
+                if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_MENU_EXIT, NULL);  // 完成 First Use
                 return;
             }
 
-            Slf_MENU_RETURN(); 
+            Slf_MENU_RETURN();
             return;
         }
     }
     else if (strcmp(menu->title, "Restore default") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
             Slf_MENU_RETURN();
             return;
@@ -5014,9 +5079,9 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
                 Restore_Default();
                 SLF_EVENT_HANDLER(SLF_EVT_SET_RestoreDefault_TO_SG, NULL);
                 ReturnPreviousMenu();
-                refresh_Menu_DataScreen(menu);   // Data Screen 有新增或減少需要重新建立menu結構
-                RefreshMenuIndex(menu);                                          // 重整 Menu Index
-                focus_idx = get_MenuItemByTitle(menu, "Restore default")->index; // 取得選項 Menu 結構改變後新的index
+                refresh_Menu_DataScreen(menu);                                    // Data Screen 有新增或減少需要重新建立menu結構
+                RefreshMenuIndex(menu);                                           // 重整 Menu Index
+                focus_idx = get_MenuItemByTitle(menu, "Restore default")->index;  // 取得選項 Menu 結構改變後新的index
                 RefreshNewFocusIndex(focus_idx);
                 return;
             }
@@ -5028,10 +5093,12 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
 
 #pragma region EBike_details
     else if (strcmp(menu->title, "Bike details") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
-            Slf_MENU_RETURN(); 
+            Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
@@ -5042,10 +5109,12 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
         }
     }
     else if (strcmp(menu->title, "E-Parts") == 0) {
-        if      (action == Focus_Previous) execute_default = true;
-        else if (action == Focus_Next)     execute_default = true;
+        if (action == Focus_Previous)
+            execute_default = true;
+        else if (action == Focus_Next)
+            execute_default = true;
         else if (action == Focus_Return) {
-            Slf_MENU_RETURN(); 
+            Slf_MENU_RETURN();
             return;
         }
         else if (action == Focus_OnEnter) {
@@ -5112,11 +5181,13 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
     else {
         if (menu->retMenu != NULL) {
-            if (strcmp(menu->retMenu->title, "E-Parts") == 0) { // Smart Gateway、SyncDrive....
-                if      (action == Focus_Previous) execute_default = true;
-                else if (action == Focus_Next)     execute_default = true;
+            if (strcmp(menu->retMenu->title, "E-Parts") == 0) {  // Smart Gateway、SyncDrive....
+                if (action == Focus_Previous)
+                    execute_default = true;
+                else if (action == Focus_Next)
+                    execute_default = true;
                 else if (action == Focus_Return) {
-                    Slf_MENU_RETURN(); 
+                    Slf_MENU_RETURN();
                     return;
                 }
                 else if (action == Focus_OnEnter) {
@@ -5130,87 +5201,85 @@ void FocusItem_Action_Process(MenuItem *focus_item, FocusItem_Action_t action){
     }
 #pragma endregion
 
-    if (execute_default) { // 執行預設行為
+    if (execute_default) {  // 執行預設行為
 
         if (action == Focus_Next) {
-            if (focus_idx < (options_num - 1)) focus_idx++;
-            else                               focus_idx = 1;
+            if (focus_idx < (options_num - 1))
+                focus_idx++;
+            else
+                focus_idx = 1;
         }
         else if (action == Focus_Previous) {
-            if (focus_idx > 1)  focus_idx--;
-            else                focus_idx = (options_num - 1);
+            if (focus_idx > 1)
+                focus_idx--;
+            else
+                focus_idx = (options_num - 1);
         }
 
-        if (action == Focus_Next || action == Focus_Previous) { // 選項上下移 
+        if (action == Focus_Next || action == Focus_Previous) {  // 選項上下移
             setFocusToMenuItemByIndex(menu, focus_idx);
             focus_item = getMenuItemByIndex(menu, focus_idx);
             if (focus_item) {
                 RefreshCardsByMenuItem(menu);
-                adjustBodyPosY_by_focus_index_posY(menu, focus_idx); // 校正卷軸位置
+                adjustBodyPosY_by_focus_index_posY(menu, focus_idx);  // 校正卷軸位置
                 return;
             }
         }
     }
 
     if (execute_numbers) {
-
         if (action == Focus_Next) {
-            if (focus_item->number_value > 0) focus_item->number_value--;
-            else                              focus_item->number_value = 9; // cycle
+            if (focus_item->number_value > 0)
+                focus_item->number_value--;
+            else
+                focus_item->number_value = 9;  // cycle
             RefreshNewFocusIndex(focus_idx);
             return;
         }
         else if (action == Focus_Previous) {
-            if (focus_item->number_value < 9)  focus_item->number_value++;
-            else                               focus_item->number_value = 0;  // cycle
+            if (focus_item->number_value < 9)
+                focus_item->number_value++;
+            else
+                focus_item->number_value = 0;  // cycle
             RefreshNewFocusIndex(focus_idx);
             return;
         }
-
     }
-
 }
 
-void MenuOptionForceReturn(){
-
+void MenuOptionForceReturn() {
     MenuItem *focus_item = getMenuItemByIndex(menu, focus_idx);
     FocusItem_Action_Process(focus_item, Focus_Return);
 }
 
-void MenuOptionFocusNext(){
-
+void MenuOptionFocusNext() {
     MenuItem *focus_item = getMenuItemByIndex(menu, focus_idx);
     FocusItem_Action_Process(focus_item, Focus_Next);
 }
 
-void MenuOptionFocusPrevious(){
-
+void MenuOptionFocusPrevious() {
     MenuItem *focus_item = getMenuItemByIndex(menu, focus_idx);
     FocusItem_Action_Process(focus_item, Focus_Previous);
 }
 
-void FocusItem_OnEnter_process(MenuItem *focus_item){
-
+void FocusItem_OnEnter_process(MenuItem *focus_item) {
     FocusItem_Action_Process(focus_item, Focus_OnEnter);
 }
 
 // 初次進入MENU,前500ms需不斷刷新,確保protobuf資料已接收並解析完畢
 static uint8_t menu_refresh_delay;
 
-void Slf_ui_show(){
-
+void Slf_ui_show() {
     slf_ui_visible = true;
 
     Slf_Layer_init();
 
-
-    menu = create_settings_menu();
-    menu_refresh_delay = 0;        // 從Riding進入MENU,前500ms需不斷刷新,確保protobuf資料已接收並解析完畢
+    menu               = create_settings_menu();
+    menu_refresh_delay = 0;  // 從Riding進入MENU,前500ms需不斷刷新,確保protobuf資料已接收並解析完畢
 
     RefreshNewFocusIndex(1);
 
     printMenu(menu, 0);
-
 
     ituWidgetSetVisible(Slf_Background1, true);
     ituWidgetSetVisible(Slf_Layer12, true);
@@ -5218,22 +5287,21 @@ void Slf_ui_show(){
 
 uint32_t slf_show_delay_cnt;
 
-uint32_t get_slf_show_delay_cnt(){
+uint32_t get_slf_show_delay_cnt() {
     return slf_show_delay_cnt;
 }
 
-void set_slf_show_delay_cnt(uint32_t cnt){
+void set_slf_show_delay_cnt(uint32_t cnt) {
     slf_show_delay_cnt = cnt;
-    ituWidgetSetPosition(Slf_Background1, 240, 0); // 先移到畫面外載入外部圖檔
+    ituWidgetSetPosition(Slf_Background1, 240, 0);  // 先移到畫面外載入外部圖檔
 }
 
-void Slf_ui_show_first_use(){
-
+void Slf_ui_show_first_use() {
     slf_ui_visible = true;
 
     Slf_Layer_init();
 
-    menu = create_fewOptions_menu("Welcome", 0, 1);
+    menu          = create_fewOptions_menu("Welcome", 0, 1);
     menu->refresh = 1;
 
     RefreshNewFocusIndex(1);
@@ -5244,8 +5312,7 @@ void Slf_ui_show_first_use(){
     slf_hide_delay_cnt = 0;
 }
 
-void Slf_ui_show_enter_code(){
-
+void Slf_ui_show_enter_code() {
     slf_ui_visible = true;
 
     Slf_Layer_init();
@@ -5260,20 +5327,19 @@ void Slf_ui_show_enter_code(){
     slf_hide_delay_cnt = 0;
 }
 
-void Slf_ui_show_auto_lock_hint(){
-
+void Slf_ui_show_auto_lock_hint() {
     slf_ui_visible = true;
 
     Slf_Layer_init();
 
-    menu = create_fewOptions_menu("Auto Lock", 0, 1);
+    menu               = create_fewOptions_menu("Auto Lock", 0, 1);
     menu->number_value = 0xBF0;
     menu->refresh      = 1;
 
-    slf_no_touch_timeout = 30;  // 30 sec Reminder
+    slf_no_touch_timeout = 30;      // 30 sec Reminder
 
     if (sys_auto_lock == 0)
-        slf_no_touch_timeout = 10; // 10 sec Reminder
+        slf_no_touch_timeout = 10;  // 10 sec Reminder
 
     RefreshNewFocusIndex(1);
 
@@ -5283,8 +5349,7 @@ void Slf_ui_show_auto_lock_hint(){
     slf_hide_delay_cnt = 0;
 }
 
-void Slf_ui_hide(){
-
+void Slf_ui_hide() {
     Slf_Layer_init();
 
     destroyMenuItem(menu);
@@ -5296,31 +5361,30 @@ void Slf_ui_hide(){
     ituWidgetSetVisible(Slf_Background1, false);
     ituWidgetSetVisible(Slf_Layer12, false);
 
-    brightness = 0xFF; // 離開選單背光設定
+    brightness       = 0xFF;  // 離開選單背光設定
     return_delay_cnt = 0;
 }
 
 // =============== Slf hide delay ===========================
 
-static uint8_t Is_Slf_ui_show(){ // 確認 Riding Data畫面顯示中
+static uint8_t Is_Slf_ui_show() {  // 確認 Riding Data畫面顯示中
 
     Slf_Layer_init();
 
     return ituWidgetIsVisible(Slf_Layer12);
 }
 
-void Slf_ui_hide_with_delay(uint8_t delay){
-
-    if (delay > 0) slf_hide_delay_cnt = delay;
+void Slf_ui_hide_with_delay(uint8_t delay) {
+    if (delay > 0)
+        slf_hide_delay_cnt = delay;
     else {
         Slf_ui_hide();
         slf_hide_delay_cnt = 0;
     }
 }
 
-void Slf_hide_delay_process(){
-
-    if (slf_hide_delay_cnt > 0){
+void Slf_hide_delay_process() {
+    if (slf_hide_delay_cnt > 0) {
         if (slf_hide_delay_cnt == 1) {
             if (Is_Slf_ui_show()) Slf_ui_hide();
         }
@@ -5329,19 +5393,15 @@ void Slf_hide_delay_process(){
 }
 // =============== Slf hide delay ===========================
 
-void Slf_ui_process(){
-
+void Slf_ui_process() {
     if (menu != NULL) {
-
         if (return_delay_cnt > 0) {
-
             // 修改在Delay時間到達前就完成
             if (strcmp(menu->title, "E-Shift Adjustments") == 0) {
                 if (menu->number_value == 0xEA1) {
-
                     //========= 確認SG 目前 di_mod 是否為 E-Shift cal Adjust mode (0x14)  or   E-Shift cal Gear mode (0x15) ===========
                     uint8_t is_sg_in_eshift_cal = 0;
-                    SLF_EVENT_HANDLER(SLF_EVT_CHECK_SG_IN_ESHIFT_CAL, (void*)&is_sg_in_eshift_cal);
+                    SLF_EVENT_HANDLER(SLF_EVT_CHECK_SG_IN_ESHIFT_CAL, (void *)&is_sg_in_eshift_cal);
                     //========= 確認SG 目前 di_mod 是否為 E-Shift cal Adjust mode (0x14)  or   E-Shift cal Gear mode (0x15) ===========
 
                     if (is_sg_in_eshift_cal) {
@@ -5351,7 +5411,7 @@ void Slf_ui_process(){
                 if (menu->number_value == 0xEA3) {
                     //========= 確認SG 目前 di_mod 是否為 E-Shift cal Adjust mode (0x14)  or   E-Shift cal Gear mode (0x15) ===========
                     uint8_t is_sg_in_eshift_cal = 0;
-                    SLF_EVENT_HANDLER(SLF_EVT_CHECK_SG_IN_ESHIFT_CAL, (void*)&is_sg_in_eshift_cal);
+                    SLF_EVENT_HANDLER(SLF_EVT_CHECK_SG_IN_ESHIFT_CAL, (void *)&is_sg_in_eshift_cal);
                     //========= 確認SG 目前 di_mod 是否為 E-Shift cal Adjust mode (0x14)  or   E-Shift cal Gear mode (0x15) ===========
 
                     if (is_sg_in_eshift_cal) {
@@ -5383,9 +5443,8 @@ void Slf_ui_process(){
 
             // Timeout時間到直接動作
             if (return_delay_cnt == 1) {
-
                 if (strcmp(menu->title, "Add accessories") == 0) {
-                    if (menu->number_value == 0x200FD) {    // 0x200FD Device Found 顯示裝置列表
+                    if (menu->number_value == 0x200FD) {  // 0x200FD Device Found 顯示裝置列表
                         // SLF_EVENT_HANDLER(SLF_EVT_STOP_SCAN_REMOTE_AIR, NULL);
                         while (menu->number_value != 0x4CA1) {
                             Slf_MENU_RETURN();
@@ -5400,41 +5459,38 @@ void Slf_ui_process(){
 
                 if (strcmp(menu->title, "E-Shift Adjustments") == 0) {
                     if (menu->number_value == 0xEA1) {
-
                         //===== 確認SG 目前 di_mod 是否為 E-Shift cal Adjust mode (0x14)  or   E-Shift cal Gear mode (0x15) ======
                         uint8_t is_sg_in_eshift_cal = 0;
-                        SLF_EVENT_HANDLER(SLF_EVT_CHECK_SG_IN_ESHIFT_CAL, (void*)&is_sg_in_eshift_cal);
+                        SLF_EVENT_HANDLER(SLF_EVT_CHECK_SG_IN_ESHIFT_CAL, (void *)&is_sg_in_eshift_cal);
 
-                        if (is_sg_in_eshift_cal) {      // 確認 SG已經轉換di_mod成 0x14 || 0x15
+                        if (is_sg_in_eshift_cal) {  // 確認 SG已經轉換di_mod成 0x14 || 0x15
 
                             // ------- 進入 E-Shift 校正畫面 0xEA3 -----------
                             EnterNextMenu(create_eshift_adjustment_menu());
                             RefreshNewFocusIndex(1);
-
-                        } else if (!is_sg_in_eshift_cal) {  // 確認是 5秒 Time out
-                            //xxxxxxxxxxxxxxxxxxxxxxx 5秒 Time out的話 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                        }
+                        else if (!is_sg_in_eshift_cal) {  // 確認是 5秒 Time out
+                            // xxxxxxxxxxxxxxxxxxxxxxx 5秒 Time out的話 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
                             EnterNextMenu(create_fewOptions_menu("E-Shift Adjustments", 0, 1));
-                            menu->number_value = 0xEA2; //  SG校正模式回應5秒Timeout:  5秒內  SG di_mod "沒有" 從 0x0B變成 0x14 | 0x15
+                            menu->number_value = 0xEA2;  //  SG校正模式回應5秒Timeout:  5秒內  SG di_mod "沒有" 從 0x0B變成 0x14 | 0x15
 
                             // ui_status  0x10 => 0x7 (Menu)
-                            SLF_EVENT_HANDLER(SLF_EVT_SET_UI_STATUS_MENU, NULL); // 告訴SG HMI已經進入 ui_status = 0x7 (Menu)
+                            SLF_EVENT_HANDLER(SLF_EVT_SET_UI_STATUS_MENU, NULL);  // 告訴SG HMI已經進入 ui_status = 0x7 (Menu)
                             RefreshNewFocusIndex(1);
                         }
-
                     }
                     else if (menu->number_value == 0xEA3) {
-
                         //===== 確認SG 目前 di_mod 是否為 E-Shift cal Adjust mode (0x14)  or   E-Shift cal Gear mode (0x15) ======
                         uint8_t is_sg_in_eshift_cal = 0;
-                        SLF_EVENT_HANDLER(SLF_EVT_CHECK_SG_IN_ESHIFT_CAL, (void*)&is_sg_in_eshift_cal);
+                        SLF_EVENT_HANDLER(SLF_EVT_CHECK_SG_IN_ESHIFT_CAL, (void *)&is_sg_in_eshift_cal);
 
                         if (!is_sg_in_eshift_cal) {  // 確認是 5秒 Time out
-                            //xxxxxxxxxxxxxxxxxxxxxxx 5秒 Time out的話 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                            // xxxxxxxxxxxxxxxxxxxxxxx 5秒 Time out的話 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
                             EnterNextMenu(create_fewOptions_menu("E-Shift Adjustments", 0, 1));
-                            menu->number_value = 0xEA2; //  SG校正模式回應5秒Timeout:  5秒內  SG di_mod "沒有" 從 0x0B變成 0x14 | 0x15
+                            menu->number_value = 0xEA2;  //  SG校正模式回應5秒Timeout:  5秒內  SG di_mod "沒有" 從 0x0B變成 0x14 | 0x15
 
                             // ui_status  0x10 => 0x7 (Menu)
-                            SLF_EVENT_HANDLER(SLF_EVT_SET_UI_STATUS_MENU, NULL); // 告訴SG HMI已經進入 ui_status = 0x7 (Menu)
+                            SLF_EVENT_HANDLER(SLF_EVT_SET_UI_STATUS_MENU, NULL);  // 告訴SG HMI已經進入 ui_status = 0x7 (Menu)
                             RefreshNewFocusIndex(1);
                         }
                     }
@@ -5475,9 +5531,7 @@ void Slf_ui_process(){
                 }
 
                 if (menu->number_value == 0xFD) {  // 0xFD = Forget Device Yes/No 頁面
-                    if (strcmp(menu->title, "Front Tire Checker") == 0 || strcmp(menu->title, "Rear Tire Checker") == 0 || 
-                        strcmp(menu->title, "Left RideControl") == 0   || strcmp(menu->title, "Right RideControl") == 0) {
-
+                    if (strcmp(menu->title, "Front Tire Checker") == 0 || strcmp(menu->title, "Rear Tire Checker") == 0 || strcmp(menu->title, "Left RideControl") == 0 || strcmp(menu->title, "Right RideControl") == 0) {
                         // ---------- 回上一層 (1/2)次 -------------------
                         ReturnPreviousMenu();
                         RefreshNewFocusIndex(focus_idx);
@@ -5490,7 +5544,6 @@ void Slf_ui_process(){
                         RefreshNewFocusIndex(focus_idx);
                     }
                 }
-
             }
             return_delay_cnt--;
         }
@@ -5498,8 +5551,9 @@ void Slf_ui_process(){
         // 使用者正在 HMI選單調整背光亮度 同步將當下調整之brightness參數帶出來
         if (strcmp(menu->title, "Day Brightness") == 0 || strcmp(menu->title, "Night Brightness") == 0) {
             brightness = menu->child->number_value;
-        } else {
-            brightness = 0xFF; // 離開選單背光設定
+        }
+        else {
+            brightness = 0xFF;  // 離開選單背光設定
         }
 
         if (strcmp(menu->title, "Bike light") == 0) {
@@ -5514,21 +5568,22 @@ void Slf_ui_process(){
 
         if (strcmp(menu->title, "E-Shift Adjustments") == 0) {
             if (menu->number_value == 0xEA3) {
-
                 uint8_t di_mod = 0;
                 SLF_EVENT_HANDLER(SLF_EVT_GET_SG_DI_MOD, &di_mod);
 
                 static uint8_t di_mod_chk;
 
-                if (di_mod_chk != di_mod) { // 偵測 di_mod 改變
+                if (di_mod_chk != di_mod) {                  // 偵測 di_mod 改變
 
-                    if        (di_mod == 0x14) {
+                    if (di_mod == 0x14) {
                         setFocusToMenuItemByIndex(menu, 1);  // SG <di_mod == 0x14: 鎖定 Offset>  方塊 鎖定 Offset
-                    } else if (di_mod == 0x15) {
+                    }
+                    else if (di_mod == 0x15) {
                         setFocusToMenuItemByIndex(menu, 2);  // SG <di_mod == 0x15: 鎖定 Offset> 方塊 鎖定 Gear
-                    } else {
+                    }
+                    else {
                         setFocusToMenuItemByIndex(menu, 0);
-                        return_delay_cnt = 295;              // 當 (di_mod != 0x14) || (di_mod != 0x15) 設定 295 = 5 sec Timeout轉圈圈
+                        return_delay_cnt = 295;  // 當 (di_mod != 0x14) || (di_mod != 0x15) 設定 295 = 5 sec Timeout轉圈圈
                     }
                     di_mod_chk = di_mod;
                 }
@@ -5539,12 +5594,11 @@ void Slf_ui_process(){
 
         // 如果是 "Trip data" 頁面
         if (strcmp(menu->title, "Trip data") == 0) {
-
             static uint16_t dist_chk;
 
             // 發 callback 去問 trip distance
             uint16_t dist = 0;
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_CURRENT_TRIP_DIST, (void*)&dist);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_CURRENT_TRIP_DIST, (void *)&dist);
 
             if (dist_chk != dist) {
                 dist_chk = dist;
@@ -5554,37 +5608,35 @@ void Slf_ui_process(){
 
         // 如果是 "Bike details" 頁面
         if (strcmp(menu->title, "Bike details") == 0) {
-
             // 發 callback 去問 Main battery Level
             static uint16_t main_batteryLevel_chk;
-            uint16_t main_batteryLevel = 0;
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_MAIN_BATTERY_LEVEL, (void*)&main_batteryLevel);
+            uint16_t        main_batteryLevel = 0;
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_MAIN_BATTERY_LEVEL, (void *)&main_batteryLevel);
 
             if (main_batteryLevel_chk != main_batteryLevel) {
                 main_batteryLevel_chk = main_batteryLevel;
-                RefreshCardsByMenuItem(menu);  //需要監測  主電量 改變
+                RefreshCardsByMenuItem(menu);  // 需要監測  主電量 改變
             }
 
-             // 發 callback 去問 Sub battery Level
+                                               // 發 callback 去問 Sub battery Level
             static uint16_t sub_batteryLevel_chk;
-            uint16_t sub_batteryLevel = 0;
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SUB_BATTERY_LEVEL, (void*)&sub_batteryLevel);
+            uint16_t        sub_batteryLevel = 0;
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_SUB_BATTERY_LEVEL, (void *)&sub_batteryLevel);
 
             if (sub_batteryLevel_chk != sub_batteryLevel) {
                 sub_batteryLevel_chk = sub_batteryLevel;
-                RefreshCardsByMenuItem(menu);  //需要監測  副電量 改變
+                RefreshCardsByMenuItem(menu);  // 需要監測  副電量 改變
             }
         }
 
         if (strcmp(menu->title, "Settings") == 0) {
-
             // 從Riding進入MENU,前500ms需不斷刷新,確保protobuf資料已接收並解析完畢
-            if (menu_refresh_delay < 30) { // 30 * 17ms = 510ms
+            if (menu_refresh_delay < 30) {  // 30 * 17ms = 510ms
                 menu = create_settings_menu();
 
                 if (focus_idx) RefreshNewFocusIndex(focus_idx);
 
-                //printf("focus_idx=%d, delay:%d\n", focus_idx, menu_refresh_delay);
+                // printf("focus_idx=%d, delay:%d\n", focus_idx, menu_refresh_delay);
                 menu_refresh_delay++;
             }
 
@@ -5598,89 +5650,87 @@ void Slf_ui_process(){
             uint8_t is_giant_front_tpms_connected = 0;
             uint8_t is_giant_rear_tpms_connected  = 0;
 
-            uint8_t left_remote_conn = 0;
+            uint8_t left_remote_conn  = 0;
             uint8_t right_remote_conn = 0;
 
             // 發 callback 去問 左  Remote Air連線狀態
-            SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_CONNECTED, (void*)&left_remote_conn);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_LEFT_REMOTE_CONNECTED, (void *)&left_remote_conn);
             // 發 callback 去問 右 Remote Air 連線狀態
-            SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_CONNECTED, (void*)&right_remote_conn);
+            SLF_EVENT_HANDLER(SLF_EVT_GET_RIGHT_REMOTE_CONNECTED, (void *)&right_remote_conn);
 
             // 發 callback 去問 front tpms 連線狀態
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_CONNECTED, (void*)&is_giant_front_tpms_connected);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_CONNECTED, (void *)&is_giant_front_tpms_connected);
 
             // 發 callback 去問 rear tpms  連線狀態
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_CONNECTED, (void*)&is_giant_rear_tpms_connected);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_CONNECTED, (void *)&is_giant_rear_tpms_connected);
 
             if (is_giant_front_tpms_connected_chk != is_giant_front_tpms_connected) {
                 is_giant_front_tpms_connected_chk = is_giant_front_tpms_connected;
-                if (focus_idx) RefreshNewFocusIndex(focus_idx);   // 狀態改變 頁面需更新
+                if (focus_idx) RefreshNewFocusIndex(focus_idx);  // 狀態改變 頁面需更新
             }
 
             if (is_giant_rear_tpms_connected_chk != is_giant_rear_tpms_connected) {
                 is_giant_rear_tpms_connected_chk = is_giant_rear_tpms_connected;
-                if (focus_idx) RefreshNewFocusIndex(focus_idx);   // 狀態改變 頁面需更新
+                if (focus_idx) RefreshNewFocusIndex(focus_idx);  // 狀態改變 頁面需更新
             }
 
             if (left_remote_conn_chk != left_remote_conn) {
                 left_remote_conn_chk = left_remote_conn;
-                if (focus_idx) RefreshNewFocusIndex(focus_idx);   // 狀態改變 頁面需更新
+                if (focus_idx) RefreshNewFocusIndex(focus_idx);  // 狀態改變 頁面需更新
             }
 
             if (right_remote_conn_chk != right_remote_conn) {
                 right_remote_conn_chk = right_remote_conn;
-                if (focus_idx) RefreshNewFocusIndex(focus_idx);   // 狀態改變 頁面需更新
+                if (focus_idx) RefreshNewFocusIndex(focus_idx);  // 狀態改變 頁面需更新
             }
         }
         // --------------------------更新連線狀態 -----------------------------------------
 
         if (strcmp(menu->title, "Front Tire Checker") == 0) {
-
-            uint8_t Refresh_UI = 0;
+            uint8_t         Refresh_UI = 0;
             // 發 callback 去問 psi_max
             static uint16_t psi_max_chk;
-            uint16_t psi_max;
+            uint16_t        psi_max;
 
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_UPPER_LIMIT, (void*)&psi_max);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_UPPER_LIMIT, (void *)&psi_max);
             if (psi_max_chk != psi_max) {
                 psi_max_chk = psi_max;
-                Refresh_UI = 1;
+                Refresh_UI  = 1;
             }
 
             // 發 callback 去問 psi_min
             static uint16_t psi_min_chk;
-            uint16_t psi_min;
+            uint16_t        psi_min;
 
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_LOWER_LIMIT, (void*)&psi_min);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_FRONT_LOWER_LIMIT, (void *)&psi_min);
             if (psi_min_chk != psi_min) {
                 psi_min_chk = psi_min;
-                Refresh_UI = 1;
+                Refresh_UI  = 1;
             }
 
             if (Refresh_UI == 1) RefreshCardsByMenuItem(menu);
         }
 
         if (strcmp(menu->title, "Rear Tire Checker") == 0) {
-
-            uint8_t Refresh_UI = 0;
+            uint8_t         Refresh_UI = 0;
             // 發 callback 去問 psi_max
             static uint16_t psi_max_chk;
-            uint16_t psi_max;
+            uint16_t        psi_max;
 
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_UPPER_LIMIT, (void*)&psi_max);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_UPPER_LIMIT, (void *)&psi_max);
             if (psi_max_chk != psi_max) {
                 psi_max_chk = psi_max;
-                Refresh_UI = 1;
+                Refresh_UI  = 1;
             }
 
             // 發 callback 去問 psi_min
             static uint16_t psi_min_chk;
-            uint16_t psi_min;
+            uint16_t        psi_min;
 
-            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_LOWER_LIMIT, (void*)&psi_min);
+            if (slf_event_handler != NULL) slf_event_handler(SLF_EVT_GET_GIANT_TPMS_REAR_LOWER_LIMIT, (void *)&psi_min);
             if (psi_min_chk != psi_min) {
                 psi_min_chk = psi_min;
-                Refresh_UI = 1;
+                Refresh_UI  = 1;
             }
 
             if (Refresh_UI == 1) RefreshCardsByMenuItem(menu);
@@ -5688,38 +5738,37 @@ void Slf_ui_process(){
 
         if (strcmp(menu->title, "Auto Lock") == 0 && menu->number_value == 0xBF0) {
             // 按任意鍵取消
-            if (L1_Single_Click == 1 || L2_Single_Click == 1 || L3_Single_Click == 1 || R1_Single_Click == 1 || R2_Single_Click == 1 || R3_Single_Click == 1 || PWR_Single_Click == 1 ||
-                rmAir_L1_Single_Click == 1 || rmAir_L2_Single_Click == 1 || rmAir_L3_Single_Click == 1) {
+            if (L1_Single_Click == 1 || L2_Single_Click == 1 || L3_Single_Click == 1 || R1_Single_Click == 1 || R2_Single_Click == 1 || R3_Single_Click == 1 || PWR_Single_Click == 1 || rmAir_L1_Single_Click == 1 || rmAir_L2_Single_Click == 1 || rmAir_L3_Single_Click == 1) {
                 // 離開 Auto Lock 上鎖倒數畫面
-                //slf_ui_visible = false;
-                //Slf_ui_hide();
+                // slf_ui_visible = false;
+                // Slf_ui_hide();
                 // 告訴SG20取消上鎖
             }
         }
 
         if (strcmp(menu->title, "Add accessories") == 0) {
-            if (menu->number_value == 0x4CAF) {     // 0x4CAF 掃描中 Scanning...
+            if (menu->number_value == 0x4CAF) {  // 0x4CAF 掃描中 Scanning...
                 // TBD 取得 Scan結果
 
-                SLF_EVENT_HANDLER(SLF_EVT_GET_SG_SCAN_RESULT, (void*)&scan_result);
+                SLF_EVENT_HANDLER(SLF_EVT_GET_SG_SCAN_RESULT, (void *)&scan_result);
 
                 if (scan_result.scan_complete == true && scan_result.devices_count == 0) {
                     EnterNextMenu(create_mostOptionsWithIcon_menu("Add accessories", 0));
-                    menu->number_value = 0x404FD; // 0x404FD Not Found 掃描 Timeout
+                    menu->number_value = 0x404FD;  // 0x404FD Not Found 掃描 Timeout
                     RefreshNewFocusIndex(1);
                 }
 
                 if (scan_result.devices_count > 0) {
                     EnterNextMenu(create_mostOptionsWithIcon_menu("Add accessories", 0));
-                    menu->number_value = 0x200FD; // 0x200FD Device Found 顯示裝置列表
+                    menu->number_value   = 0x200FD;  // 0x200FD Device Found 顯示裝置列表
                     options_select_index = 0;
                     RefreshNewFocusIndex(1);
                 }
             }
 
-            if (menu->number_value == 0x200FD) {    // 0x200FD Device Found 顯示裝置列表
+            if (menu->number_value == 0x200FD) {  // 0x200FD Device Found 顯示裝置列表
 
-                SLF_EVENT_HANDLER(SLF_EVT_GET_SG_SCAN_RESULT, (void*)&scan_result);
+                SLF_EVENT_HANDLER(SLF_EVT_GET_SG_SCAN_RESULT, (void *)&scan_result);
 
                 if (scan_result.devices_count <= 1) {
                     IncArrow_icon_container->widget.alpha = 255 * 0.3;
@@ -5737,21 +5786,22 @@ void Slf_ui_process(){
 
                     if (select_dev_rssi >= -59) {
                         signal_lvl = SIGNAL_LEVEL_4;
-                    } else if (select_dev_rssi <= -60 && select_dev_rssi >= -74) {
+                    }
+                    else if (select_dev_rssi <= -60 && select_dev_rssi >= -74) {
                         signal_lvl = SIGNAL_LEVEL_3;
-                    } else if (select_dev_rssi <= -75 && select_dev_rssi >= -89) {
+                    }
+                    else if (select_dev_rssi <= -75 && select_dev_rssi >= -89) {
                         signal_lvl = SIGNAL_LEVEL_2;
-                    } else if (select_dev_rssi <= -90) {
+                    }
+                    else if (select_dev_rssi <= -90) {
                         signal_lvl = SIGNAL_LEVEL_1;
                     }
 
                     set_card_icon(card_arr[1], 190, 16, icon36px_signal[signal_lvl]);
                 }
                 // xxxxxxxxxxxxxxxxxxx Rssi 訊號強度 Icon Refresh xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-
             }
         }
-
     }
 
     // 延遲顯示 等待外部圖檔載入
@@ -5773,27 +5823,23 @@ void Slf_ui_process(){
     }
 
     if (L1_L3_Combo_Click == 1 || rmAir_L1_L2_Combo_Click == 1) {
-
         if (slf_ui_visible == true) {
-            if (return_delay_cnt == 0) // 轉圈圈中不能回上一層
+            if (return_delay_cnt == 0)  // 轉圈圈中不能回上一層
                 MenuOptionForceReturn();
             return;
         }
 
         if (slf_ui_visible == false) {
             Slf_ui_show();
-            //Slf_ui_show_first_use();
+            // Slf_ui_show_first_use();
             return;
         }
-
     }
 
     if (R1_Single_Click == 1) {
-
     }
 
     if (L2_Single_Click == 1 || rmAir_L2_Single_Click == 1) {
-
         if (return_delay_cnt == 0) {  // 回上一層延遲中 暫停確認L2按鈕Click偵測 避免畫面卡住無法跳出
             MenuItem *focus_item = getMenuItemByIndex(menu, focus_idx);
             FocusItem_OnEnter_process(focus_item);
@@ -5802,38 +5848,37 @@ void Slf_ui_process(){
 
     static uint32_t L1_hold_cnt;
     if (L1_hold || rmAir_L1_hold) {
-
         L1_hold_cnt++;
-        if (L1_hold_cnt > 29) { // 按住500ms 觸發連續動作
-            uint8_t interval = 6;    // 預設間隔 100ms
-            if (L1_hold_cnt > 118) { // 長按超過 500ms + 2s
-                interval = 3;        // 連續執行間隔縮段為 50ms
-            } 
+        if (L1_hold_cnt > 29) {       // 按住500ms 觸發連續動作
+            uint8_t interval = 6;     // 預設間隔 100ms
+            if (L1_hold_cnt > 118) {  // 長按超過 500ms + 2s
+                interval = 3;         // 連續執行間隔縮段為 50ms
+            }
             if ((L1_hold_cnt - 29) % interval == 0) {
                 printf("L1_hold %d\n", (L1_hold_cnt - 29) / interval);
                 if (return_delay_cnt == 0) MenuOptionFocusPrevious();
             }
         }
-    } else {
+    }
+    else {
         L1_hold_cnt = 0;
     }
 
     static uint32_t L3_hold_cnt;
     if (L3_hold || rmAir_L3_hold) {
-
         L3_hold_cnt++;
-        if (L3_hold_cnt > 29) { // 按住500ms 觸發連續動作
+        if (L3_hold_cnt > 29) {       // 按住500ms 觸發連續動作
             uint8_t interval = 6;     // 預設間隔 100ms
             if (L3_hold_cnt > 118) {  // 長按超過 500ms + 2s
                 interval = 3;         // 連續執行間隔縮段為 50ms
-            } 
+            }
             if ((L3_hold_cnt - 29) % interval == 0) {
                 printf("L3_hold_cnt %d\n", (L3_hold_cnt - 29) / interval);
                 if (return_delay_cnt == 0) MenuOptionFocusNext();
             }
         }
-    } else {
+    }
+    else {
         L3_hold_cnt = 0;
     }
-
 }

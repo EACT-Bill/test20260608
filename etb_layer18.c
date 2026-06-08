@@ -17,9 +17,9 @@ ITULayer *Etb_Layer18;
 
 ITUText *Etb_Mode_Text1   = NULL;
 ITUText *Etb_Status_Text2 = NULL;
+;
 
-uint8_t Is_ETB_ui_show(){
-
+uint8_t Is_ETB_ui_show() {
     if (!Etb_Layer18) {
         Etb_Layer18 = ituSceneFindWidget(&theScene, "Etb_Layer18");
         assert("Etb_Layer18");
@@ -28,8 +28,7 @@ uint8_t Is_ETB_ui_show(){
     return ituWidgetIsVisible(Etb_Layer18);
 }
 
-void Etb_Layer18_init(){
-
+void Etb_Layer18_init() {
     if (!Etb_Layer18) {
         Etb_Layer18 = ituSceneFindWidget(&theScene, "Etb_Layer18");
         assert(Etb_Layer18);
@@ -48,17 +47,13 @@ void Etb_Layer18_init(){
 }
 
 void Etb_ui_show() {
-
     Etb_Layer18_init();
 
     ituWidgetSetVisible(Etb_Layer18, true);
 }
 
-
 void Etb_ui_hide() {
-
     Etb_Layer18_init();
 
     ituWidgetSetVisible(Etb_Layer18, false);
 }
-
